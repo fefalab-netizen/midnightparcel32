@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const root=new URL('../',import.meta.url),scripts=fs.readdirSync(root).filter(f=>/\.(js|html)$/.test(f));
+test('every imported file and asset exists',()=>{for(const f of scripts)for(const m of fs.readFileSync(new URL(f,root),'utf8').matchAll(/['"`](?:\.\/)?((?:assets|vendor)\/[\w./-]+|[\w-]+\.js)(?:\?v=[\d.]+)?['"`]/g))assert.ok(fs.existsSync(new URL(m[1],root)),`${f} -> ${m[1]}`);});
+test('no module is loaded under two versions',()=>{const seen={};for(const f of scripts)for(const m of fs.readFileSync(new URL(f,root),'utf8').matchAll(/from ['"]\.\/([\w-]+\.js)(\?v=[\d.]+)?['"]/g)){seen[m[1]]??=m[2]||'';assert.equal(m[2]||'',seen[m[1]],m[1]);}});
+test('every element the game looks up exists on the page',()=>{const js=fs.readFileSync(new URL('game.js',root),'utf8'),html=fs.readFileSync(new URL('index.html',root),'utf8');for(const m of js.matchAll(/\$\('([\w-]+)'\)/g))assert.ok(html.includes(`id="${m[1]}"`),m[1]);});
