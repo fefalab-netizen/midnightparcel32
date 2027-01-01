@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial,inkEdges} from './cel.js';
-import {SHAPES} from './parcel-layout.js';
-import {mergeStatic} from './static-merge.js';
+import {celMaterial,inkEdges} from './cel.js?v=0.37.0';
+import {SHAPES} from './parcel-layout.js?v=0.37.0';
+import {mergeStatic} from './static-merge.js?v=0.37.0';
 
 // The Choir and the Thing That Wasn't Sent: what they look like while they fight.
 export const SIDES={front:[0,0,1],back:[0,0,-1],left:[-1,0,0],right:[1,0,0]};

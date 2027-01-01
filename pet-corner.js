@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial,inkEdges} from './cel.js';
+import {celMaterial,inkEdges} from './cel.js?v=0.37.0';
 export function createPetCorner({getPet,canCare,onCare,onMessage,onSound,onFeedback}){
  const root=new T.Group();root.name='Care corner';const props=[],targets=[];let held=null,activity=null,mode='move',stroke=0,lastStroke=null,cooldown=0,time=0,restTimer=35;
  const handStrokes=new Map();

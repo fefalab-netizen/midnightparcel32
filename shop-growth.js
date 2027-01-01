@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial,inkEdges,boxSurfaceUV} from './cel.js';
-import {mergeStatic} from './static-merge.js';
-import {MAX_STARS} from './shop-catalogue.js';
+import {celMaterial,inkEdges,boxSurfaceUV} from './cel.js?v=0.37.0';
+import {mergeStatic} from './static-merge.js?v=0.37.0';
+import {MAX_STARS} from './shop-catalogue.js?v=0.37.0';
 
 // Everything bought for the shop, in its place. Each piece is merged on its own and costs nothing until it is owned.
 export function createShopGrowth(){
@@ -34,6 +34,7 @@ export function createShopGrowth(){
  const moving=[paw,tubes,record,hands,pendulum,fire];for(const g of still)mergeStatic(g,{skip:moving});mergeStatic(tubes);
  root.traverse(o=>{o.raycast=()=>{};});
  return {root,pieces,
+  mirror(on){for(const k of ['press','cat'])for(const g of pieces[k]){g.position.x=Math.abs(g.position.x)*((k==='cat')===!on?1:-1);}},
   show(save,rating){for(const [key,list] of Object.entries(pieces))for(const g of list)g.visible=!!save[key];stars.visible=rating>0;lamps.forEach((m,i)=>{m.material=i<rating?bright:dull;});},
   update(t,left,power){paw.rotation.x=-.35+.55*Math.sin(t*2.2);pendulum.rotation.z=.11*Math.sin(t*Math.PI);hands.children[0].rotation.z=-t*.0105;hands.children[1].rotation.z=-t*.0009;record.rotation.y=t*2.6;tubes.visible=power>0;fire.children[0].material.color.setRGB(1,.50+.07*Math.sin(t*7)+.04*Math.sin(t*11.3),.20);}
  };

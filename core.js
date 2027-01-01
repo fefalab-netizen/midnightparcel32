@@ -1,10 +1,12 @@
-import {cleanPetName} from './pet-keepsakes.js';
-import {createPowderRecipe,POWDERS} from './powder-rules.js?v=0.13.3';
-import {CATALOGUE,PRICES,SHOP_KEYS,BENCH_TIP,TEA_SECONDS,starsFor,SKILLS} from './shop-catalogue.js';
-import {LESSON,lessonParcel} from './first-night.js';
-import {GLOVE_KEYS} from './glove-list.js';
-import {freshBook,validBook,meet,settle,PAGE_PAY} from './collection.js';
-import {SHAPES,makeDecks,styleFits,decoyStage,LANTERN_SHIFT,SENSE_SHIFT} from './parcel-layout.js';
+import {cleanPetName} from './pet-keepsakes.js?v=0.37.0';
+import {createPowderRecipe,POWDERS} from './powder-rules.js?v=0.37.0';
+import {CATALOGUE,PRICES,SHOP_KEYS,BENCH_TIP,TEA_SECONDS,starsFor,SKILLS} from './shop-catalogue.js?v=0.37.0';
+import {LESSON,lessonParcel} from './first-night.js?v=0.37.0';
+import {GLOVE_KEYS} from './glove-list.js?v=0.37.0';
+import {DAILY,dayLabel} from './daily.js?v=0.37.0';
+import {ASIDES,asideFor} from './story.js?v=0.37.0';
+import {freshBook,validBook,meet,settle,PAGE_PAY} from './collection.js?v=0.37.0';
+import {SHAPES,makeDecks,styleFits,decoyStage,LANTERN_SHIFT,SENSE_SHIFT} from './parcel-layout.js?v=0.37.0';
 export const TYPES = ['safe', 'curse', 'monster', 'demon', 'chibi'];
 export const DELIVERY_TIME=3.2, VISIT_TIME=7.2;
 // Ordinary categories retain their relative weights; paw parcels use the shift schedule below.
@@ -31,7 +33,8 @@ export const CUSTOMERS={
  regular:{name:'A customer',from:1,lines:['“Evening.”','“Just these, please.”','“Mind the corners.”','“Cold out there tonight.”']},
  hurried:{name:'The hurried one',from:3,trait:'express',lines:['“Quick, quick! It can’t wait!”','“The train leaves any minute!”','“Is it done? Is it done yet?”']},
  collector:{name:'The collector',from:6,trait:'fragile',lines:['“Gently. Older than both of us.”','“Slow hands, if you would.”','“One crack and I shall know.”']},
- hooded:{name:'The hooded one',from:8,trait:'double',lines:['“…two… voices… inside…”','“…it is not alone in there…”','“…you will need both hands…”']}
+ hooded:{name:'The hooded one',from:8,trait:'double',lines:['“…two… voices… inside…”','“…it is not alone in there…”','“…you will need both hands…”']},
+ small:{name:'The small one',from:4,lines:['“It’s from my gran. I think.”','“I carried it all by myself!”','“Do you live here?”']}
 };
 export const TRAITS={express:{label:'EXPRESS',pay:8,seconds:38,hint:'Finish it in time, with no mistakes, for 8 extra coins.'},fragile:{label:'FRAGILE',pay:6,hint:'Turn it slowly. Rough handling snuffs a candle.'},double:{label:'DOUBLE TROUBLE',pay:8,hint:'Two real marks. Treat both, in any order.'}};
 // Every fifth shift ends with a boss. The shop clock stops while it is on the desk.
@@ -53,6 +56,13 @@ export const BOSSES={
   {size:1,fuse:16,say:'It is hiding among copies. Two are only parcels. One is breathing. Touch it.'},
   {size:1.15,fuse:28,dark:true,say:'No more hiding. Find its hidden mark. It will change in your hands, so keep treating it.'}]}
 };
+// The last parcel, from shift 20, until it has been opened. Its last box is not a fight.
+export const LAST_SHIFT=20;
+BOSSES.last={name:'The Last Parcel',opens:['','SOMEBODY IS KNOCKING FROM INSIDE','LISTEN'],won:'The string comes loose by itself.',stages:[
+ {size:1.45,style:'crate',tint:'#d8d2dc',fuse:34,sense:'pulse',say:'Three knocks, from inside. It is the parcel from the high shelf. Turn it with both hands.'},
+ {size:1.12,style:'leather',tint:'#cfc0b0',fuse:9,hold:true,sense:'pulse',say:'It wants to open too soon. Hold it steady while you work.'},
+ {size:.9,style:'card',tint:'#fff3da',fuse:1e9,say:'There is nothing to cure. Somebody small is humming. Stamp it, and Mara goes on to where she should have been sent. Ring the bell, and she comes home.'}]};
+export const ENDING_PAY=150;
 export const NESTING=BOSSES.nesting;
 // One small optional goal a night, from shift 2. Missing it costs nothing.
 export const GOAL_PAY=15;
@@ -78,13 +88,13 @@ export const SIGIL_PARTS=5;
 export function pawSchedule(shift){return shift%3===0?[100]:[45,155];}
 export const PETS=[{id:'imp',name:'Cardboard Imp'},{id:'otty',name:'Otty'},{id:'mawhound',name:'Mawhound'}];
 function petRecord(spec){return {...spec,level:1,needs:[55,55,55,55,55],sigilFragments:0,awakeningSeen:false,careMask:0,careVisits:0,careShift:0,careKnown:0,rewardSeen:1,artwork:null,nickname:'',memories:[],paintings:[]};}
-export function freshSave(){return {version:7,mawhoundRewardUnlocked:false,selectedPet:'imp',shift:1,money:0,pets:PETS.map(petRecord),...Object.fromEntries(SHOP_KEYS.map(k=>[k,false])),trophies:Object.fromEntries(BOSS_ORDER.map(k=>[k,false])),best:0,bestStreak:0,endlessBest:0,endlessRuns:0,book:freshBook(),lesson:'',glove:'cream',gloves:[]};}
+export function freshSave(){return {version:7,mawhoundRewardUnlocked:false,selectedPet:'imp',shift:1,money:0,pets:PETS.map(petRecord),...Object.fromEntries(SHOP_KEYS.map(k=>[k,false])),trophies:Object.fromEntries(BOSS_ORDER.map(k=>[k,false])),best:0,bestStreak:0,endlessBest:0,endlessRuns:0,daily:{day:0,best:0,record:0,days:0},book:freshBook(),lesson:'',ending:'',letters:0,said:[],glove:'cream',gloves:[]};}
 // Mawhound answers once both other companions are awake. Older saves that already fed his sigil keep him.
 export function mawhoundEarned(save){const of=id=>save.pets.find(p=>p.id===id)?.sigilFragments||0;return (of('imp')>=SIGIL_PARTS&&of('otty')>=SIGIL_PARTS)||of('mawhound')>0;}
 export function validateSave(raw){
  if(!raw||![1,2,3,4,5,6,7].includes(raw.version)||!Number.isInteger(raw.shift)||raw.shift<1||raw.shift>100000||!Number.isFinite(raw.money)||raw.money<0||raw.money>1e9||!Array.isArray(raw.pets)||raw.pets.length>1000)throw Error('Invalid save');
  const value=freshSave();Object.assign(value,{shift:raw.shift,money:raw.money,best:Number.isFinite(raw.best)?Math.max(0,raw.best):0,...Object.fromEntries(SHOP_KEYS.map(k=>[k,raw[k]===true])),trophies:Object.fromEntries(BOSS_ORDER.map(k=>[k,raw.trophies?.[k]===true])),bestStreak:Number.isSafeInteger(raw.bestStreak)?Math.max(0,raw.bestStreak):0});
- for(const k of ['endlessBest','endlessRuns'])value[k]=Number.isSafeInteger(raw[k])?Math.max(0,Math.min(1e6,raw[k])):0;value.lesson=['done','skipped'].includes(raw.lesson)?raw.lesson:raw.shift>1||raw.money>0?'skipped':'';value.gloves=Array.isArray(raw.gloves)?[...new Set(raw.gloves.filter(k=>GLOVE_KEYS.includes(k)))]:[];value.glove=GLOVE_KEYS.includes(raw.glove)?raw.glove:'cream';value.book=validBook(raw.book);for(const k of BOSS_ORDER)if(value.trophies[k])meet(value.book,'bosses',k);
+ for(const k of ['endlessBest','endlessRuns'])value[k]=Number.isSafeInteger(raw[k])?Math.max(0,Math.min(1e6,raw[k])):0;{const n=k=>Number.isSafeInteger(raw.daily?.[k])?Math.max(0,Math.min(99999999,raw.daily[k])):0;value.daily={day:n('day'),best:n('best'),record:n('record'),days:n('days')};}value.ending=['sent','home'].includes(raw.ending)?raw.ending:'';value.letters=Number.isSafeInteger(raw.letters)?Math.max(0,Math.min(99,raw.letters)):0;value.said=Array.isArray(raw.said)?[...new Set(raw.said.filter(n=>Number.isInteger(n)&&n>=0&&n<ASIDES.length))]:[];value.lesson=['done','skipped'].includes(raw.lesson)?raw.lesson:raw.shift>1||raw.money>0?'skipped':'';value.gloves=Array.isArray(raw.gloves)?[...new Set(raw.gloves.filter(k=>GLOVE_KEYS.includes(k)))]:[];value.glove=GLOVE_KEYS.includes(raw.glove)?raw.glove:'cream';value.book=validBook(raw.book);for(const k of BOSS_ORDER)if(value.trophies[k])meet(value.book,'bosses',k);
  for(const pet of value.pets){
   const old=raw.version>=4?raw.pets.find(p=>p?.id===pet.id):pet.id==='mawhound'?raw.pets[0]:null;
   if(!old)continue;
@@ -110,6 +120,7 @@ export function validateSave(raw){
 }
 const pickOther=(list,not,rng)=>{const rest=list.filter(x=>x!==not);return rest[Math.floor(rng()*rest.length)];};
 export class Game {
+  realSave=null;daily=false;
   constructor(save = freshSave()) { this.save = validateSave(save); this.phase = 'lobby'; this.paused = false; this.message = 'The midnight delivery is here. Your first shift awaits.'; this.time = 300; this.serial = 0; this.parcel = null; this.puzzle = null; this.devParcelType = 'random'; this.devBatchSize = 0; }
   get pet(){return this.save.pets.find(p=>p.id===this.save.selectedPet);}
   get availablePets(){return this.save.pets.filter(p=>p.id!=='mawhound'||this.save.mawhoundRewardUnlocked);}
@@ -138,9 +149,28 @@ export class Game {
   lessonSolved(){this.emit('solved',{coins:0,text:'GOOD',streak:0,type:this.parcel.type,clean:true});this.lessonNext();}
   // Finishing your very first one opens the door for real. Replays go back to the back room.
   endLesson(done){
-    const again=this.lesson.again;this.lesson=null;this.parcel=this.puzzle=this.delivery=null;if(!this.save.lesson||done)this.save.lesson=done?'done':'skipped';this.phase=again?'backroom':'lobby';this.results=null;
+    const again=this.lesson.again;this.lesson=null;this.parcel=this.puzzle=this.delivery=null;if(!this.save.lesson||done)this.save.lesson=done?'done':'skipped';if(done)this.deed('first');this.phase=again?'backroom':'lobby';this.results=null;
     if(!again)this.start();else this.message='The note folds itself up again.';this.emit('lessonOver',{done});
   }
+  // --- Deeds are written in the book the moment they happen.
+  deed(id){if(!meet(this.save.book,'deeds',id))return false;this.emit('deed',{id});return true;}
+  // --- Tonight's challenge: the same parcels for everyone that day, no shop upgrades, one score.
+  get dailyOpen(){return this.save.shift>4;}
+  startDaily(day){
+    if(!this.dailyOpen||!['lobby','sanctuary','summary','backroom'].includes(this.phase))return false;
+    const real=this.save;this.realSave=real;this.save=Object.assign(freshSave(),{shift:DAILY.level,lesson:'done',ending:'sent',said:ASIDES.map((_,i)=>i),book:real.book,glove:real.glove,gloves:real.gloves,trophies:real.trophies});
+    this.dailyDay=day;const mode=this.nextMode;this.nextMode='normal';this.start();this.nextMode=mode;this.message=`Tonight’s challenge, ${dayLabel(day)}. Everyone gets these parcels. Your shop upgrades stay in the cupboard.`;return true;
+  }
+  points(n){if(this.daily)this.score=Math.max(0,this.score+n);}
+  closeDaily(){
+    const s=this.realSave,d=s.daily,first=d.day!==this.dailyDay,best=first?this.score:Math.max(d.best,this.score),record=this.score>d.record,coins=first&&this.correct?DAILY.pay:0;
+    if(this.score>=1000)this.deed('daily');this.save=s;this.realSave=null;s.daily={day:this.dailyDay,best,record:Math.max(d.record,this.score),days:d.days+(first?1:0)};s.money+=coins;const pages=this.settleBook();
+    this.phase='summary';this.paused=false;this.parcel=this.puzzle=this.delivery=this.boss=null;this.batchRemaining=0;this.daily=false;
+    this.results={daily:true,day:this.dailyDay,score:this.score,best,record,title:`${this.score} points`,shift:s.shift,handled:this.correct+this.wrong,correct:this.correct,wrong:this.wrong,bursts:this.bursts,clean:this.clean,bestStreak:this.bestStreak,earned:coins,boss:null,pages,money:s.money,bossNext:!!bossFor(s.shift)};
+    this.message=`${this.score} points tonight.${record?' Your best ever!':first?'':` Your best today is ${best}.`}${coins?` +${coins} coins for turning up.`:''}`;
+  }
+  // --- Somebody at the door, once, early on. The clock waits until they have gone.
+  get visitorDue(){const s=this.save.shift;return !this.visited&&!this.endless&&!this.daily&&!this.lesson&&this.mode!=='cozy'&&(s===2||s>6&&s%6===1)&&this.shiftLength-this.time>(s===2?95:150)&&!!this.parcel&&!this.puzzle&&!this.boss;}
   // The endless night opens once the first boss night is behind you.
   get endlessOpen(){return this.save.shift>5;}
   startEndless(){if(!this.endlessOpen||!['lobby','sanctuary','summary','backroom'].includes(this.phase))return false;this.start(true);return true;}
@@ -149,13 +179,13 @@ export class Game {
   get endlessGain(){return Math.max(ENDLESS.least,ENDLESS.gain-Math.floor(this.correct/ENDLESS.fade));}
   start(endless=false) {
     if (!['lobby', 'sanctuary', 'summary', 'backroom'].includes(this.phase)) return;
-    this.endless=endless===true;if(this.endless)this.save.endlessRuns++;this.bossAt=ENDLESS.boss;this.lesson=null;this.rng = random(this.save.shift * 9127+(this.endless?this.save.endlessRuns*7717:0)); this.phase = 'shift'; this.paused = false; this.time = this.endless?ENDLESS.time+(this.save.clock?15:0):this.shiftLength; this.teaLeft=0;this.teaUsed=false;this.stoveUsed=false;this.batchClean=true; this.serial = 0; this.correct = 0; this.wrong = 0; this.earned = 0; this.fragmentsEarned = 0; this.pawOpportunities=0; this.puzzle = null;
-    this.night=this.endless?null:nightFor(this.save.shift);this.goal=this.endless?null:goalFor(this.save.shift);this.goalDone=false;this.treated=0;this.hiddenFound=0;this.perfects=0;this.helperLeft=this.helperMax;this.streak=0;this.bestStreak=0;this.bursts=0;this.clean=0;this.bonusEarned=0;this.results=null;this.decks=makeDecks(this.rng);this.boss=null;this.bossMet=false;this.bossResult=null;
+    this.endless=endless===true;if(this.endless)this.save.endlessRuns++;this.bossAt=ENDLESS.boss;this.mode=this.nextMode||'normal';this.lesson=null;this.daily=!!this.realSave;this.score=0;this.visited=false;this.visitorLeft=0;this.rng = random(this.save.shift * 9127+(this.endless?this.save.endlessRuns*7717:0)); this.phase = 'shift'; this.paused = false; this.time = this.endless?ENDLESS.time+(this.save.clock?15:0):this.shiftLength; this.teaLeft=0;this.asides=0;this.teaUsed=false;this.stoveUsed=false;this.batchClean=true; this.serial = 0; this.correct = 0; this.wrong = 0; this.earned = 0; this.fragmentsEarned = 0; this.pawOpportunities=0; this.puzzle = null;
+    this.night=this.endless?null:nightFor(this.save.shift);this.goal=this.endless||this.daily?null:goalFor(this.save.shift);this.goalDone=false;this.treated=0;this.hiddenFound=0;this.perfects=0;this.helperLeft=this.helperMax;this.streak=0;this.bestStreak=0;this.bursts=0;this.clean=0;this.bonusEarned=0;this.results=null;if(this.daily)this.rng=random(this.dailyDay);this.decks=makeDecks(()=>this.rng());this.boss=null;this.bossMet=false;this.bossResult=null;
     this.parcel=null;this.batchRemaining=0;this.delivery=null;this.visit=0;this.beginDelivery();
   }
   emit(kind,detail={}){this.onEvent?.(kind,detail);}
   get hasLantern(){return this.level>=LANTERN_SHIFT;}
-  get shiftLength(){return SHIFT_LENGTH+(this.save.clock?30:0);}
+  get shiftLength(){return SHIFT_LENGTH+(this.save.clock?30:0)+(this.mode==='cozy'?60:0);}
   get stars(){return starsFor(this.save);}
   // An awakened companion helps once a shift, once more with the treat jar, and once more from level 4.
   get helperMax(){return !this.lesson&&this.petAwakened&&this.pet.awakeningSeen?1+(this.save.treats?1:0)+(this.petLevel>=4?1:0):0;}
@@ -167,16 +197,16 @@ export class Game {
     this.helperLeft--;p.patience++;if(this.boss)this.boss.calm=p.patience;this.message=`${this.pet.name} breathes on a cold wick, and it catches. ${p.patience} calm.`;this.emit('relit');return true;
   }
   howl(){
-    if(!this.ready())return;const p=this.parcel;if(p.howled){this.message='There is nothing left to scare off this one.';return;}
+    if(!this.ready())return;const p=this.parcel;if(p.choice){this.message=`${this.pet.name} sits down beside the box and waits.`;return;}if(p.howled){this.message='There is nothing left to scare off this one.';return;}
     if(p.lineup){this.message=`${this.pet.name} growls at all three. That will not help here.`;return;}
     this.helperLeft--;p.howled=true;p.sour=null;this.message=`${this.pet.name} howls. Every lookalike lets go of the parcel. Whatever is left is real.`;this.emit('howled');return true;
   }
   // Tea: once a shift the clock waits. Not while a boss is here, when it has already stopped.
   tea(){if(this.phase!=='shift'||this.paused||!this.save.tea||this.teaUsed||this.boss||this.lesson)return false;this.teaUsed=true;this.teaLeft=TEA_SECONDS;this.message=`The kettle sings. The clock waits ${TEA_SECONDS} seconds.`;this.emit('tea');return true;}
   // The stove keeps one last candle alight, once a shift.
-  spared(p){if(p.patience>0||!this.save.stove||this.stoveUsed)return false;this.stoveUsed=true;p.patience=1;if(this.boss)this.boss.calm=1;this.message='The last candle gutters, and the stove’s warmth keeps it lit. That was the only time tonight.';this.emit('spared');return true;}
+  spared(p){if(p.patience<=0&&this.mode==='cozy'){p.patience=1;if(this.boss)this.boss.calm=1;this.message='The last candle only flickers. On a cozy night it never goes out.';this.emit('spared');return true;}if(p.patience>0||!this.save.stove||this.stoveUsed)return false;this.stoveUsed=true;p.patience=1;if(this.boss)this.boss.calm=1;this.message='The last candle gutters, and the stove’s warmth keeps it lit. That was the only time tonight.';this.emit('spared');return true;}
   // 1 = lights on. The power fails twice on a blackout night, and always returns.
-  get power(){if(this.lesson)return this.lesson.step===0?0:1;if(this.phase==='shift'&&this.boss)return (this.boss.state==='coming'&&this.boss.elapsed>BOSS_ARRIVE-1.2)||(this.boss.state==='fight'&&this.bossStage.dark)?0:1;return this.phase==='shift'&&this.night==='blackout'&&((this.time<255&&this.time>165)||(this.time<110&&this.time>45))?0:1;}
+  get power(){if(this.phase==='shift'&&this.visitorLeft>.5)return 0;if(this.lesson)return this.lesson.step===0?0:1;if(this.phase==='shift'&&this.boss)return (this.boss.state==='coming'&&this.boss.elapsed>BOSS_ARRIVE-1.2)||(this.boss.state==='fight'&&this.bossStage.dark)?0:1;return this.phase==='shift'&&this.night==='blackout'&&((this.time<255&&this.time>165)||(this.time<110&&this.time>45))?0:1;}
   get goalProgress(){return this.goal?Math.min(this.goal.need,this.goal.read(this)):0;}
   checkGoal(){if(this.goal&&!this.goalDone&&this.goal.read(this)>=this.goal.need){this.goalDone=true;this.earned+=GOAL_PAY;this.emit('goal',{coins:GOAL_PAY});return true;}return false;}
   sniff(){
@@ -188,7 +218,8 @@ export class Game {
     this.message=trouble?`${this.pet.name} backs away from it. ${this.petLevel>=3?`It smells of ${NAMES[this.parcel.type]}`:'Something is wrong with this parcel'}${hidden?', and the mark is hidden':''}.`:`${this.pet.name} yawns. This is an ordinary parcel.`;
     this.emit('sniffed',{trouble});return trouble;
   }
-  get maxPatience(){return PATIENCE+(this.save.charm?1:0);}
+  // Cozy, normal or nightmare. A change waits for the next shift.
+  get maxPatience(){return PATIENCE+(this.save.charm?1:0)+(this.mode==='cozy'?2:this.mode==='nightmare'?-1:0);}
   // What the wallet will hold if the shift ended now.
   get wallet(){return this.phase==='shift'?Math.max(0,this.save.money+(this.earned||0)):this.save.money;}
   pickCustomer(){
@@ -196,10 +227,12 @@ export class Game {
     const debut=known.find(k=>CUSTOMERS[k].from===shift);if(debut&&visit===2)return debut;
     if(visit===1||!known.length||roll<.42)return 'regular';return known[Math.floor(which*known.length)];
   }
+  // The last parcel waits for the first boss night from shift 20 on, and keeps coming back until it is settled.
+  get tonightsBoss(){const k=bossFor(this.save.shift);return k&&this.save.shift>=LAST_SHIFT&&!this.save.ending?'last':k;}
   get bossDue(){if(this.lesson)return false;if(this.endless)return !this.bossMet&&this.correct>=this.bossAt;return !!bossFor(this.save.shift)&&!this.bossMet&&this.time<=BOSS_TIME;}
   get bossLevel(){return this.endless?Math.min(5,Math.max(1,Math.round(this.bossAt/ENDLESS.boss))):Math.min(5,Math.max(1,Math.floor(this.save.shift/5)));}
   get bossStage(){return this.boss?BOSSES[this.boss.kind].stages[this.boss.stage]:null;}
-  startBoss(kind=this.endless?BOSS_ORDER[Math.floor(this.rng()*3)]:bossFor(this.save.shift)||'nesting'){
+  startBoss(kind=this.endless?BOSS_ORDER[Math.floor(this.rng()*3)]:this.tonightsBoss||'nesting'){
     this.bossMet=true;this.puzzle=null;this.parcel=null;this.delivery=null;this.batchRemaining=0;
     const any=['curse','monster','demon'],pick=a=>a[Math.floor(this.rng()*a.length)];
     this.boss={kind,state:'coming',elapsed:0,stage:0,rage:0,rest:0,held:false,facing:false,wander:0,changes:0,round:0,calm:this.maxPatience,types:[pick(any),pick(['curse','demon']),pick(any)]};
@@ -208,7 +241,8 @@ export class Game {
   bossBox(stage){
     const b=this.boss,s=BOSSES[b.kind].stages[stage];b.stage=stage;b.rage=0;b.rest=stage?3.5:5;b.wander=s.wander||0;b.changes=0;
     const base={boss:true,bossStage:stage,id:`boss-${this.save.shift}-${this.endless?this.save.endlessRuns+'e'+this.bossAt:''}-${b.kind}-${stage}`,type:b.types[stage],trait:null,second:null,expressLeft:0,hidden:!!s.dark,sense:s.sense||null,size:s.size,stage:3,form:0,patience:b.calm,confirmed:false};
-    if(b.kind==='nesting')this.parcel={...base,shape:0,style:s.style,tint:s.tint,small:[.74,.86,1][stage],extra:stage===0?3:1,seam:true,heavy:stage===0,crawl:0};
+    if(b.kind==='last'&&stage===2)this.parcel={...base,type:'safe',layoutAs:'safe',stage:0,hidden:false,shape:0,style:s.style,tint:s.tint,choice:true};
+    else if(b.kind==='nesting'||b.kind==='last')this.parcel={...base,shape:0,style:s.style,tint:s.tint,small:[.74,.86,1][stage],extra:stage===0?3:1,seam:true,heavy:stage===0,crawl:0};
     else if(b.kind==='choir'){this.parcel={...base,type:'chibi',hidden:false,layoutAs:'safe',shape:9,style:'card',tint:['#cdb9df','#b7c3e2','#d9b3bf'][stage],extra:2,small:.9,windows:true,voice:null,sour:null};this.moveVoice(true);}
     else{this.parcel={...base,...this.copyOf()};if(stage===1)this.lineUp();if(stage===2)b.chain=[this.parcel.type,...['curse','monster','demon'].filter(t=>t!==this.parcel.type)].slice(0,this.bossLevel>=4?3:2);}
     this.message=s.say;
@@ -234,9 +268,10 @@ export class Game {
     if(b.state==='coming'){if(b.elapsed>=BOSS_ARRIVE){b.state='fight';this.bossBox(0);this.emit('bossArrived');}return;}
     if(b.state==='over'){b.rest-=dt;if(b.rest<=0){if(this.endless){this.boss=null;this.bossMet=false;this.bossAt=this.correct+ENDLESS.boss;this.beginDelivery();}else this.close();}return;}
     if(b.rest>0){b.rest-=dt;return;}
+    if(this.parcel?.choice)return;
     if(!s.hold&&this.puzzle)return;
     if(s.wander){b.wander-=dt;if(b.wander<=0){b.wander=s.wander;this.moveVoice();}}
-    const fuse=s.fuse*(this.save.straps?1.25:1)/(1+.17*(this.bossLevel-1));
+    const fuse=s.fuse*(this.save.straps?1.25:1)*(this.mode==='cozy'?1.7:this.mode==='nightmare'?.8:1)/(1+.17*(this.bossLevel-1));
     b.rage=Math.max(0,b.rage+(s.hold&&b.held?-dt/2.2:dt/fuse));
     if(b.rage>=1)this.bossStirs();
   }
@@ -261,19 +296,31 @@ export class Game {
     this.message=`${def.won} +${coins} coins.${this.endless?` +${ENDLESS.bossTime} seconds.`:''}${first?' You keep a piece of it: look in the sanctuary.':''}`;this.emit('bossWon',{coins,first});
   }
   addTime(s){this.time=Math.max(0,Math.min(ENDLESS.cap,this.time+s));}
+  // The end of Mara's story. Both endings are kind, and the shop goes on afterwards.
+  settleEnding(kind){
+    const first=!this.save.ending;this.save.ending=kind;this.treated++;this.correct++;const coins=first?ENDING_PAY:BOSS_PAY;this.earned+=coins;this.bossResult='won';this.bossKind='last';this.puzzle=null;this.parcel=null;this.boss.state='over';this.boss.rest=8;
+    this.message=kind==='sent'?'The stamp comes down softly. The box is light, and then it is not there. Somewhere, a door opens onto sunlight.':'The bell rings all the way down. The string slips, the lid lifts, and somebody laughs. “Oh, you kept the kettle.”';this.emit('ending',{kind,coins});this.deed('mara');
+  }
   bossEscape(){
     const lost=this.endless?0:this.bonusEarned;this.wrong++;this.earned-=lost;this.bonusEarned=0;this.bossResult='escaped';this.bossKind=this.boss.kind;this.puzzle=null;this.parcel=null;this.boss.state='over';this.boss.rest=5.5;
     this.message=`It is out of the door and gone.${lost&&!this.endless?` Tonight’s streak bonus went with it: −${lost} coins.`:''} ${this.endless?` −${ENDLESS.slip} seconds.`:' It will be back another night.'}`;if(this.endless)this.addTime(-ENDLESS.slip);this.emit('bossLost');
   }
-  beginDelivery(){if(this.bossDue){this.startBoss();return;}const customer=this.pickCustomer(),count=Number.isInteger(this.devBatchSize)&&this.devBatchSize>=1&&this.devBatchSize<=3?this.devBatchSize:this.night==='rush'?3:1+Math.floor(this.rng()*3);this.delivery={customer,id:++this.visit,elapsed:0,count,arrived:false};meet(this.save.book,'customers',customer);this.message=this.endless&&this.visit===1?`The endless night. ${Math.ceil(this.time)} seconds on the clock, and every parcel earns more. See how long you last.`:this.visit===1&&this.night?`${NIGHTS[this.night].name}. ${NIGHTS[this.night].note}${bossFor(this.save.shift)?' And something heavy is coming last.':''}`:this.visit===1&&!this.endless&&bossFor(this.save.shift)?'Something heavy is on tonight’s list. It comes last.':this.visit===1&&!this.endless&&this.save.shift===LANTERN_SHIFT?'New on the desk: a UV lantern. Some marks are now written in hidden ink. Shine it over every side.':this.visit===1&&!this.endless&&this.save.shift===SENSE_SHIFT?'Tonight, listen closely. A growl, a chill or a heartbeat means something is wrong inside.':'The door is opening. A customer has a delivery for you.';}
+  // Mostly small talk. Now and then, something about Mara, and each of those only once.
+  lineFor(kind){
+    const who=CUSTOMERS[kind]||CUSTOMERS.regular,i=this.endless||this.lesson?-1:asideFor(kind,this.save.shift,this.save.said);
+    if(i>=0&&(this.asides??0)<2){this.asides=(this.asides??0)+1;this.save.said.push(i);return ASIDES[i][2];}
+    return who.lines[(this.visit+this.save.shift)%who.lines.length];
+  }
+  beginDelivery(){if(this.bossDue){this.startBoss();return;}if(this.daily)this.rng=random(this.dailyDay*2003+this.visit);const customer=this.pickCustomer(),count=Number.isInteger(this.devBatchSize)&&this.devBatchSize>=1&&this.devBatchSize<=3?this.devBatchSize:this.night==='rush'?3:1+Math.floor(this.rng()*3);this.delivery={customer,id:++this.visit,elapsed:0,count,arrived:false,line:this.lineFor(customer)};meet(this.save.book,'customers',customer);this.message=this.endless&&this.visit===1?`The endless night. ${Math.ceil(this.time)} seconds on the clock, and every parcel earns more. See how long you last.`:this.visit===1&&this.night?`${NIGHTS[this.night].name}. ${NIGHTS[this.night].note}${bossFor(this.save.shift)?' And something heavy is coming last.':''}`:this.visit===1&&!this.endless&&bossFor(this.save.shift)?'Something heavy is on tonight’s list. It comes last.':this.visit===1&&!this.endless&&this.save.shift===LANTERN_SHIFT?'New on the desk: a UV lantern. Some marks are now written in hidden ink. Shine it over every side.':this.visit===1&&!this.endless&&this.save.shift===SENSE_SHIFT?'Tonight, listen closely. A growl, a chill or a heartbeat means something is wrong inside.':'The door is opening. A customer has a delivery for you.';}
   createParcel(){
+    if(this.daily)this.rng=random(this.dailyDay*1009+this.serial);
     const roll=this.rng();
     const introductory=this.level===1&&this.save.lesson!=='done'&&this.serial<4;
-    const due=this.endless?undefined:pawSchedule(this.save.shift)[this.pawOpportunities];
+    const due=this.endless||this.daily?undefined:pawSchedule(this.save.shift)[this.pawOpportunities];
     let type=introductory?TYPES[this.serial]:parcelType(roll);
     if(!introductory&&this.night==='moon'&&type!=='monster'&&this.rng()<.22)type='monster';
     if(!introductory&&due!==undefined&&this.shiftLength-this.time>=due){type='chibi';this.pawOpportunities++;}
-    if(this.endless&&roll>.93)type='chibi';
+    if((this.endless||this.daily)&&roll>.93)type='chibi';
     if(['safe','curse','monster','demon','chibi'].includes(this.devParcelType))type=this.devParcelType;
     this.decks??=makeDecks(this.rng);
     const shape=this.decks.shape.draw(),style=this.decks.style.draw(k=>styleFits(shape,k)),stage=decoyStage(this.level,this.serial);
@@ -301,11 +348,13 @@ export class Game {
   tick(dt) {
     if(this.phase!=='shift'||this.paused)return;
     if(this.lesson){this.lessonTick(dt);return;}
+    if(this.visitorLeft>0){this.visitorLeft=Math.max(0,this.visitorLeft-Math.max(0,dt));if(!this.visitorLeft)this.message='Nobody there. There is a hand print on the glass, on the inside.';return;}
+    if(this.visitorDue){this.visited=true;this.visitorLeft=4.6;this.message='Somebody is at the door.';this.emit('visitor');return;}
     if(this.boss){this.bossTick(dt);return;}
     this.spend(dt);if(this.phase!=='shift'||this.boss)return;
     if(this.delivery){const d=this.delivery;d.elapsed+=Math.max(0,dt);
       if(!d.arrived&&d.elapsed>=DELIVERY_TIME){d.arrived=true;this.batchRemaining=d.count;this.batchTrait=CUSTOMERS[d.customer]?.trait||null;this.batchFirst=true;this.batchClean=true;this.next();this.emit('arrived',{count:d.count});const who=CUSTOMERS[d.customer]||CUSTOMERS.regular,trait=TRAITS[this.parcel?.trait];
-        this.message=`${who.name}: ${who.lines[(d.id+this.save.shift)%who.lines.length]} ${d.count} parcel${d.count===1?'':'s'}.${trait?' '+trait.hint:''}`;}
+        this.message=`${who.name}: ${d.line} ${d.count} parcel${d.count===1?'':'s'}.${trait?' '+trait.hint:''}`;}
       if(d.elapsed>=VISIT_TIME){this.delivery=null;if(!this.parcel)this.beginDelivery();}
     }
   }
@@ -313,6 +362,7 @@ export class Game {
     if (this.phase !== 'shift' || this.paused || !this.parcel || this.puzzle || !TYPES.includes(type) || type === 'safe') return;
     if(this.lesson)return this.lessonTool(type);
     this.spend(this.save.upgrade ? 3 : 6); if (this.phase !== 'shift' || !this.parcel) return;
+    if(this.parcel.choice){if(type==='chibi'){this.settleEnding('home');return false;}this.message='There is nothing to cure. Stamp it to send her on, or ring the bell to call her home.';return;}
     if(this.parcel.lineup){this.message='Tools will not help yet. Touch the one that is breathing.';return;}
     if(this.boss?.kind==='choir'&&type==='chibi'&&!this.boss.facing){this.upset();if(this.parcel&&this.parcel.patience>0)this.message=`It was singing from another side. Turn the voice towards you. ${this.parcel.patience} calm left.`;return false;}
     if(this.parcel.second===type){this.parcel.marks??={type:this.parcel.type,second:this.parcel.second};this.parcel.second=this.parcel.type;this.parcel.type=type;}
@@ -335,7 +385,7 @@ export class Game {
     this.emit('upset',{patience:p.patience});
   }
   burst(){
-    const type=this.parcel.type;this.bursts++;this.wrong++;this.streak=0;if(this.endless){this.emit('burst',{text:`−${ENDLESS.slip}s`,type});this.parcel=null;this.spend(ENDLESS.slip);if(this.phase!=='shift')return;}else{this.earned-=PENALTY;this.emit('burst',{coins:-PENALTY,type});}this.next();
+    const type=this.parcel.type;this.bursts++;this.wrong++;this.streak=0;this.points(-50);if(this.endless){this.emit('burst',{text:`−${ENDLESS.slip}s`,type});this.parcel=null;this.spend(ENDLESS.slip);if(this.phase!=='shift')return;}else{this.earned-=PENALTY;this.emit('burst',{coins:-PENALTY,type});}this.next();
     this.message=`The parcel burst! It held ${NAMES[type]}. −${this.endless?ENDLESS.slip+' seconds':PENALTY+' coins'}.`;
   }
   ensurePuzzle(){
@@ -373,8 +423,8 @@ export class Game {
     return true;
   }
   // How the latch dial behaves now. The last box of a boss is quicker and narrower.
-  get latch(){let z=latchZone(this.puzzle?.step??0,this.level);if(this.save.straps){const c=(z.from+z.to)/2,h=(z.to-z.from)*.56;z={from:c-h,to:c+h,speed:z.speed*.93};}if(!this.parcel?.boss||this.boss?.stage!==2)return z;const c=(z.from+z.to)/2,h=(z.to-z.from)/2*.85;return {from:c-h,to:c+h,speed:z.speed*1.12};}
-  ship() { if (this.phase === 'shift' && !this.paused && this.parcel && !this.puzzle) if(this.lesson){const s=this.step;if(s.expect==='stamp')this.lessonSolved();else this.message=s.expect==='turn'?'Not yet. Turn it round first.':`Not the stamp. ${s.say}`;}else if(this.parcel.lineup)this.message='Touch the one that is breathing.';else if(this.parcel.boss){this.upset();if(this.parcel)this.message=`It will not be posted. ${this.parcel.patience} calm left.`;}else this.resolve(this.parcel.type === 'safe'); }
+  get latch(){let z=latchZone(this.puzzle?.step??0,this.level);if(this.save.straps){const c=(z.from+z.to)/2,h=(z.to-z.from)*.56;z={from:c-h,to:c+h,speed:z.speed*.93};}if(this.mode==='cozy'||this.mode==='nightmare'){const cozy=this.mode==='cozy',c=(z.from+z.to)/2,h=(z.to-z.from)/2*(cozy?1.3:.88);z={from:Math.max(.02,c-h),to:Math.min(.98,c+h),speed:z.speed*(cozy?.85:1.12)};}if(!this.parcel?.boss||this.boss?.stage!==2)return z;const c=(z.from+z.to)/2,h=(z.to-z.from)/2*.85;return {from:c-h,to:c+h,speed:z.speed*1.12};}
+  ship() { if (this.phase === 'shift' && !this.paused && this.parcel && !this.puzzle) if(this.lesson){const s=this.step;if(s.expect==='stamp')this.lessonSolved();else this.message=s.expect==='turn'?'Not yet. Turn it round first.':`Not the stamp. ${s.say}`;}else if(this.parcel.choice)this.settleEnding('sent');else if(this.parcel.lineup)this.message='Touch the one that is breathing.';else if(this.parcel.boss){this.upset();if(this.parcel)this.message=`It will not be posted. ${this.parcel.patience} calm left.`;}else this.resolve(this.parcel.type === 'safe'); }
   get petLevel(){return Math.max(1,Math.floor(this.fragmentTotal/SIGIL_PARTS));}
   get fragmentTotal(){return this.pet.sigilFragments+(this.phase==='shift'?(this.fragmentsEarned||0):0);}
   get sigilPieces(){if(!this.pet.awakeningSeen&&this.fragmentTotal>=SIGIL_PARTS)return SIGIL_PARTS;const n=this.fragmentTotal%SIGIL_PARTS;return n===0&&this.phase==='shift'&&this.fragmentsEarned>0?SIGIL_PARTS:n;}
@@ -391,17 +441,17 @@ export class Game {
     if (ok) {
       const lost=this.maxPatience-(this.parcel.patience??this.maxPatience),clean=lost===0;
       if(clean){this.streak++;this.clean++;this.bestStreak=Math.max(this.bestStreak,this.streak);}
-      const secret=clean&&this.parcel.hidden&&type!=='safe'?HIDDEN_BONUS*(this.night==='blackout'?2:1):0,bonus=clean?Math.floor(streakBonus(this.streak)*(this.night==='rush'?1.5:1)):0,moon=this.night==='moon'&&type==='monster'?MOON_BONUS:0,trait=clean&&this.parcel.trait&&(this.parcel.trait!=='express'||this.parcel.expressLeft>0)?TRAITS[this.parcel.trait].pay:0,mastery=(type==='monster'&&this.puzzle?.perfect===3)||(type==='chibi'&&this.puzzle&&this.puzzle.step===this.puzzle.sequence?.length&&!this.puzzle.slipped)?PERFECT_BONUS:0,tips=clean?this.stars+(this.save.press?2:0):0,bench=this.save.bench&&clean&&this.batchClean&&!this.batchRemaining?BENCH_TIP:0,gain=this.endless?this.endlessGain+(clean?2:0)+(type==='chibi'?8:0)+(trait?4:0):0,coins=this.endless?ENDLESS.pay:payFor(lost)+bonus+secret+moon+mastery+trait+tips+bench;
+      const secret=clean&&this.parcel.hidden&&type!=='safe'?HIDDEN_BONUS*(this.night==='blackout'?2:1):0,bonus=clean?Math.floor(streakBonus(this.streak)*(this.night==='rush'?1.5:1)):0,moon=this.night==='moon'&&type==='monster'?MOON_BONUS:0,trait=clean&&this.parcel.trait&&(this.parcel.trait!=='express'||this.parcel.expressLeft>0)?TRAITS[this.parcel.trait].pay:0,mastery=(type==='monster'&&this.puzzle?.perfect===3)||(type==='chibi'&&this.puzzle&&this.puzzle.step===this.puzzle.sequence?.length&&!this.puzzle.slipped)?PERFECT_BONUS:0,tips=clean?this.stars+(this.save.press?2:0):0,bench=this.save.bench&&clean&&this.batchClean&&!this.batchRemaining?BENCH_TIP:0,gain=this.endless?this.endlessGain+(clean?2:0)+(type==='chibi'?8:0)+(trait?4:0):0,coins=this.endless?ENDLESS.pay:Math.round((payFor(lost)+bonus+secret+moon+mastery+trait+tips+bench)*(this.mode==='nightmare'?1.5:1));
       if(gain)this.addTime(gain);meet(this.save.book,'shapes',SHAPES[this.parcel.shape].name);meet(this.save.book,'wraps',this.parcel.style);if(type!=='safe')meet(this.save.book,'marks',type);
       if(!clean)this.batchClean=false;
-      this.correct++;this.earned+=coins;if(!this.endless)this.bonusEarned+=bonus;
-      if(type==='chibi'&&!this.endless)this.fragmentsEarned++;if(type!=='safe')this.treated++;if(type!=='safe'&&this.parcel.hidden)this.hiddenFound++;if(mastery)this.perfects++;
+      this.correct++;this.earned+=coins;if(!this.endless)this.bonusEarned+=bonus;this.points(clean?100+10*Math.min(10,this.streak-1)+(this.parcel.hidden&&type!=='safe'?40:0)+(trait?50:0)+(mastery?30:0):40);if(this.streak>=10)this.deed('streak');
+      if(type==='chibi'&&!this.endless)this.fragmentsEarned++;if(type!=='safe')this.treated++;if(type!=='safe'&&this.parcel.hidden)this.hiddenFound++;if(mastery)this.perfects++;if(this.perfects>=3)this.deed('artist');if(this.hiddenFound>=4)this.deed('ink');
       const paid=`+${coins} coin${coins===1?'':'s'}${bonus?` (streak ×${this.streak})`:''}${secret?`, with +${secret} for hidden ink`:''}${moon?`, with +${moon} for the full moon`:''}${mastery?`, with +${mastery} for a perfect treatment`:''}${trait?`, with +${trait} for ${{express:'speed',fragile:'gentle hands',double:'double trouble'}[this.parcel.trait]}`:''}${bench?`, and +${bench} from the bench for a clean delivery`:''}.`;
       if(this.endless)this.message=`${{safe:'Safely on its way.',curse:'The curse is lifted.',monster:'The monster is latched in.',demon:'The ward holds.',chibi:'The fragment sings you a little more time.'}[type]} +${gain} seconds. ${this.correct} done.`;
       else this.message=type!=='chibi'?`${{safe:'Safely on its way.',curse:'The curse is lifted.',monster:'The monster is latched in.',demon:'The ward holds.'}[type]} ${paid}`:this.fragmentTotal<=SIGIL_PARTS?`Sigil fragment restored: ${this.sigilPieces}/${SIGIL_PARTS}.${this.sigilPieces===SIGIL_PARTS?' Your companion will awaken when you return to the sanctuary.':''} ${paid}`:this.fragmentTotal%SIGIL_PARTS===0?`Sigil restored! ${this.pet.name} reaches level ${this.petLevel} when the shift closes. ${paid}`:`${this.pet.name} sigil: ${this.fragmentTotal%SIGIL_PARTS}/${SIGIL_PARTS} toward the next level. ${paid}`;
       this.emit('solved',{coins,text:this.endless?`+${gain}s`:null,streak:this.streak,type,clean});
     } else {
-      this.wrong++;this.streak=0;this.batchClean=false;if(!this.endless)this.earned-=PENALTY;this.message=`That parcel held ${NAMES[type]}! −${this.endless?ENDLESS.slip+' seconds':PENALTY+' coins'}. Look for the real mark.`;
+      this.wrong++;this.streak=0;this.batchClean=false;this.points(-50);if(!this.endless)this.earned-=PENALTY;this.message=`That parcel held ${NAMES[type]}! −${this.endless?ENDLESS.slip+' seconds':PENALTY+' coins'}. Look for the real mark.`;
       this.emit('slipped',{coins:-PENALTY,text:this.endless?`−${ENDLESS.slip}s`:null,type});if(this.endless){this.parcel=null;this.spend(ENDLESS.slip);if(this.phase!=='shift')return;}
     }
     if(ok&&this.checkGoal())this.message+=` Tonight’s goal is done: +${GOAL_PAY} coins!`;
@@ -412,8 +462,11 @@ export class Game {
   close() {
     if (this.phase !== 'shift') return;
     if(this.lesson){this.endLesson(false);return;}
+    if(this.daily){this.closeDaily();return;}
+    if(this.endless&&this.correct>=25)this.deed('endless');
+    if(!this.endless){if(this.correct>=8&&!this.wrong&&this.clean===this.correct)this.deed('spotless');if(this.mode==='nightmare'&&this.correct>=8&&this.wrong<2)this.deed('nightmare');if(this.petLevel>=5)this.deed('friend');}
     if(this.endless){
-      const count=this.correct,record=count>this.save.endlessBest;this.save.endlessBest=Math.max(count,this.save.endlessBest);this.save.money+=this.earned;const pages=this.settleBook();
+      const count=this.correct,record=this.mode!=='cozy'&&count>this.save.endlessBest;if(record)this.save.endlessBest=count;this.save.money+=this.earned;const pages=this.settleBook();
       this.phase='summary';this.paused=false;this.parcel=this.puzzle=this.delivery=this.boss=null;this.batchRemaining=0;
       this.results={endless:true,shift:this.save.shift,title:!count?'Gone before dawn':`${count} parcel${count===1?'':'s'} before dawn`,handled:count+this.wrong,correct:count,wrong:this.wrong,bursts:this.bursts,clean:this.clean,bestStreak:this.bestStreak,best:this.save.endlessBest,record,earned:this.earned,boss:null,pages,money:this.save.money,bossNext:!!bossFor(this.save.shift)};
       this.message=`${this.results.title}.${record?' Your longest night yet!':` Your longest night is ${this.save.endlessBest}.`} +${this.earned} coins.${pages.length?` Page finished: ${pages.join(', ')}. +${PAGE_PAY*pages.length} coins.`:''}`;return;
@@ -448,6 +501,6 @@ const unlocked=!this.save.mawhoundRewardUnlocked&&mawhoundEarned(this.save);if(u
     const item=CATALOGUE[key],need=item?.stars||0;if(this.phase==='sanctuary'&&item&&!this.save[key]&&this.stars<need){this.message=`The shop needs ${need} star${need===1?'':'s'} first. Every three things you own earn one.`;return false;}
     if(this.phase!=='sanctuary'||this.save[key]||this.save.money<cost){this.message=this.save[key]?'You already own that.':`Not enough coins yet. That costs ${cost}. Basic tools and care are always free.`;return false;}
     const had=this.stars;this.save.money-=cost;this.save[key]=true;
-const stars=this.stars;this.message=(item.done||`${item.name}: it is in the shop, waiting for you.`)+(stars>had?` The shop now has ${stars} star${stars===1?'':'s'}: a bigger tip on every clean parcel.`:'');return true;
+if(SHOP_KEYS.every(k=>this.save[k]))this.deed('shop');const stars=this.stars;this.message=(item.done||`${item.name}: it is in the shop, waiting for you.`)+(stars>had?` The shop now has ${stars} star${stars===1?'':'s'}: a bigger tip on every clean parcel.`:'');return true;
   }
 }

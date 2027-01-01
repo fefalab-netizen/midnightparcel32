@@ -4,6 +4,48 @@ A playable, stationary supernatural parcel-inspection game based on the project'
 
 Handwritten HTML, CSS, and JavaScript, with **Three.js 0.180.0 bundled locally**. No build step, package installation, backend, account, CDN, or Unity runtime required. The illustrated field guide is bundled in `assets/`. All paths are relative, including under a GitHub repository URL.
 
+## v0.37
+
+**Steadier in the headset.** The game asks the headset for a speed the shop can hold. If it still stutters, it softens the picture for next time and tells you.
+
+**A cleaner front page.** The title no longer covers the door sign or the menu, and the site has a proper name, icon and description.
+
+## v0.36
+
+**Games for the Imp and the Mawhound.** Level them up and a new toy appears on the front tray. The Imp: build a tower it will knock down, a sparring pad, hide and giggle. The Mawhound: tug of war, howl lesson, nose work. At level 5 small stars follow them.
+
+**The meadow keeps its own hours.** Bright afternoon, golden hour, a night of fireflies, soft rain. It changes with your shifts, and so do the sounds.
+
+## v0.35
+
+**Somebody at the door.** A small scare on shift 2, and now and then after. Never on cozy nights, and it never touches the clock.
+
+**Tonight's challenge.** From shift 5: one challenge a day, the same parcels for everyone, no shop upgrades, one score. On a computer you can copy your result to share.
+
+**Twelve deeds,** on a new page of the book.
+
+**A theme tune** for the title screen and the letters. The small customer looks like a child now.
+
+## v0.34
+
+**Customers are people now.** Five of them, each with their own build, walk and manners, and a new one: the small one, from shift 4. They talk. With more than one parcel they step aside and watch, thank you, or jump when something goes wrong.
+
+**Mara's story.** Letters from the custodian before you turn up by the candle in the back room, from shift 2. Customers let things slip about her.
+
+**The last parcel,** from shift 20, and two endings. The shop goes on afterwards, and it remembers what you chose.
+
+**A cozier back room,** with paper lanterns, a rug and more candlelight.
+
+## v0.33
+
+**Settings, everywhere.** A settings board opens in any room, in VR too: music and sound volume, vibration, your height, left-handed tools, picture sharpness, night mode, three save books, and a speed readout.
+
+**Cozy, normal and nightmare nights.** On cozy nights nothing bursts. Nightmares take away a candle and pay half as much again.
+
+**Backups.** Download your save on a computer and load it anywhere.
+
+**Much lighter.** The pets have about a quarter of the triangles and look the same. Every file now carries the same version, so an update can never mix old and new files.
+
 ## v0.32
 
 **Real hands.** In VR you now wear cartoon gloves that follow your fingers. Rest a finger on the trigger and it curls, lift it and you point. They hold boxes, wrap round tools and press down flat on an angry one. Your fingertip is what touches things, and the pointer fades when your hand is close to something.
@@ -258,7 +300,7 @@ node --test tests/*.test.mjs
 - `parcel-layout.js`: parcel shapes, materials and mark placement.
 - `customer.js`: original faceted human model and humanoid joint animation.
 - `cel.js`: shared toon lighting ramp, ink geometry and procedural surface textures.
-- `assets/night-desk-guide.png`: illustrated reference card. Its generation prompt and method are recorded in `assets/ART-NOTES.md`.
+- `assets/night-desk-guide.jpg`: illustrated reference card. Its generation prompt and method are recorded in `assets/ART-NOTES.md`.
 - `vendor/`: pinned renderer and its MIT license; keep the license with redistributed copies.
 - `server.mjs`: dependency-free local development server.
 - `tests/`: game-rule checks using Node's built-in test runner.

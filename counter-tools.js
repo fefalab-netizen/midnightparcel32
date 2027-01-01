@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {celMaterial,inkEdges,inkSilhouette,boxSurfaceUV} from './cel.js';
-import {mergeStatic} from './static-merge.js';
+import {celMaterial,inkEdges,inkSilhouette,boxSurfaceUV} from './cel.js?v=0.37.0';
+import {mergeStatic} from './static-merge.js?v=0.37.0';
 
 // VR: grip a tool and press it to the parcel. Brushing past one does nothing.
 // Pointing with the trigger, and mouse clicks, still work as an easy alternative.
@@ -72,7 +72,10 @@ export function createCounterTools({onActivate,canActivate,isPaused,stampTarget,
  const bounds=new THREE.Box3(),hovered=new Set(),hand=new THREE.Vector3(),tip=new THREE.Vector3(),turn=new THREE.Euler(0,0,0,'YXZ'),quat=new THREE.Quaternion();
  function nearest(point,limit){let best=null,distance=limit;for(const s of items.values()){if(s.owner||!s.anchor.visible)continue;bounds.setFromObject(s.hit);const d=bounds.distanceToPoint(point);if(d<distance){best=s;distance=d;}}return best;}
  function letGo(s){s.owner=s.grip=null;s.armed=false;}
+ // Left-handed desks put every loose tool on the other side.
+ let mirrored=false;const loose=[...items.values()].filter(s=>!s.pivot);
  return {root,targets,get busy(){return !!stampJob;},activate,
+  mirror(on){if(on===mirrored)return;mirrored=on;for(const s of loose){s.home.x*=-1;s.anchor.position.copy(s.home);s.label.position.x=THREE.MathUtils.clamp(s.home.x,-1.25,1.25)-s.home.x;}globe.position.x*=-1;FLOAT.x*=-1;},
   setHover(objects){hovered.clear();for(const object of objects)if(object?.userData.toolKey)hovered.add(object.userData.toolKey);},
   // Highlight only. Touching never activates anything.
   touch(point){return nearest(point,.045)?.hit||null;},

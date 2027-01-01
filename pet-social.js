@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial} from './cel.js';
+import {celMaterial} from './cel.js?v=0.37.0';
 // Social moments yield to every player interaction; they never grant care progress.
 export function createPetSocial({parent,getPet,getRecord,isReady,isBusy,getCamera,onMessage,onGreeting,onInvitation,onCarryToy}){
  const props=new T.Group();parent.add(props);const carton=new T.Group();carton.position.set(1.85,0,-1.3);props.add(carton);function box(x,y,z,w,h,d){const m=new T.Mesh(new T.BoxGeometry(w,h,d),celMaterial('#9a795a'));m.position.set(x,y,z);carton.add(m);return m;}

@@ -1,0 +1,15 @@
+import * as T from './vendor/three.module.js';
+// Somebody at the glass. Never leaves the door, never jumps at you, and leaves one thing behind.
+export function createDoorVisitor(door){
+ const root=new T.Group();root.position.set(.72,2.01,.096);door.add(root);const c=document.createElement('canvas');c.width=512;c.height=352;const x=c.getContext('2d');
+ const g=x.createRadialGradient(256,250,20,256,230,230);g.addColorStop(0,'#05040a');g.addColorStop(.72,'#05040aee');g.addColorStop(1,'#05040a00');x.fillStyle=g;x.beginPath();x.ellipse(256,150,86,112,0,0,7);x.fill();x.beginPath();x.moveTo(92,352);x.quadraticCurveTo(120,214,214,206);x.lineTo(298,206);x.quadraticCurveTo(392,214,420,352);x.fill();
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const figure=new T.Mesh(new T.PlaneGeometry(1.10,.756),new T.MeshBasicMaterial({map:t,transparent:true,opacity:0,depthWrite:false,fog:false}));const body=new T.Group();root.add(body);body.add(figure);
+ // A street lamp outside comes on behind it.
+ const street=new T.Mesh(new T.PlaneGeometry(1.115,.765),new T.MeshBasicMaterial({color:'#5d86a8',transparent:true,opacity:0,depthWrite:false,fog:false}));street.position.z=-.002;street.renderOrder=1;figure.renderOrder=2;root.add(street);
+ const iris=new T.MeshBasicMaterial({color:'#f3ecd8',transparent:true,fog:false}),pupil=new T.MeshBasicMaterial({color:'#05040a',transparent:true,fog:false}),eyes=new T.Group();eyes.position.set(0,.085,.006);body.add(eyes);for(const k of [-1,1]){const e=new T.Mesh(new T.CircleGeometry(.038,18),iris),p=new T.Mesh(new T.CircleGeometry(.010,12),pupil);e.position.x=p.position.x=k*.072;p.position.z=.002;e.renderOrder=3;p.renderOrder=5;eyes.add(e,p);}
+ const h=document.createElement('canvas');h.width=h.height=256;const q=h.getContext('2d');q.fillStyle='#c9dbe6';q.beginPath();q.ellipse(128,170,44,50,0,0,7);q.fill();for(const [a,b,r,l] of [[72,110,-.5,40],[100,70,-.16,52],[132,58,.04,56],[164,72,.22,50],[184,150,1.0,34]]){q.save();q.translate(a,b);q.rotate(r);q.beginPath();q.ellipse(0,0,13,l*.62,0,0,7);q.fill();q.restore();}const ht=new T.CanvasTexture(h),hand=new T.Mesh(new T.PlaneGeometry(.26,.26),new T.MeshBasicMaterial({map:ht,transparent:true,opacity:0,depthWrite:false,fog:false}));hand.position.set(.33,-.06,.004);hand.renderOrder=4;root.add(hand);
+ root.visible=false;root.traverse(o=>{o.raycast=()=>{};});let time=-1;
+ return {root,start(){time=0;root.visible=true;hand.material.opacity=0;},get active(){return time>=0;},clear(){time=-1;root.visible=false;hand.material.opacity=0;},
+  update(dt){if(time<0)return;time+=dt;const s=T.MathUtils.smoothstep,inn=s(time,1.5,2.1),out=1-s(time,3.75,3.95);figure.material.opacity=inn*out;street.material.opacity=.85*s(time,1.1,1.5)*(1-s(time,3.95,4.3));const open=s(time,2.05,2.3)*out*(time>2.75&&time<2.88?.1:1);eyes.visible=open>.02;eyes.scale.y=open;body.rotation.z=-.30*s(time,2.9,3.5);body.position.x=.05*s(time,2.9,3.5);hand.material.opacity=.42*s(time,2.5,2.7);if(time>5){time=-1;figure.material.opacity=0;eyes.visible=false;}}
+ };
+}

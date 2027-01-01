@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial,inkEdges} from './cel.js';
-import {SHAPES,SEAM,faces,onFace} from './parcel-layout.js';
+import {celMaterial,inkEdges} from './cel.js?v=0.37.0';
+import {SHAPES,SEAM,faces,onFace} from './parcel-layout.js?v=0.37.0';
 
 // The boss's own parts: a glowing seam with something looking out, a plank that says what it is doing,
 // two-handed turning, and the keepsake it leaves behind.

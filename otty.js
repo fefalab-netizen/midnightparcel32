@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
-import {celRamp} from './cel.js';
+import {celRamp} from './cel.js?v=0.37.0';
 const smooth=(a,b,v)=>T.MathUtils.smoothstep(v,a,b);
 export async function loadOtty(){
  const gltf=await new GLTFLoader().loadAsync(new URL('./assets/models/Otty.glb',import.meta.url).href);let source;gltf.scene.traverse(n=>{if(n.isMesh)source=n;});

@@ -1,8 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
-import {celRamp} from './cel.js';
-import {MawhoundBehavior} from './mawhound-behavior.js';
-import {aimMawhoundHead} from './mawhound-look.js';
+import {celRamp} from './cel.js?v=0.37.0';
+import {MawhoundBehavior} from './mawhound-behavior.js?v=0.37.0';
+import {aimMawhoundHead} from './mawhound-look.js?v=0.37.0';
 export async function loadMawhound(){
   const gltf=await new GLTFLoader().loadAsync(new URL('./assets/models/Mawhound-game.glb',import.meta.url).href),model=gltf.scene;
   model.traverse(node=>{if(!node.isMesh)return;const old=node.material;node.material=new THREE.MeshToonMaterial({map:old.map,vertexColors:true,gradientMap:celRamp,emissive:'#302339',emissiveIntensity:.12});old.dispose();node.frustumCulled=false;});

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {celRamp} from './cel.js';
+import {celRamp} from './cel.js?v=0.37.0';
 
 // The player's hands: one skinned mesh and one ink outline per glove, so a pair costs four draws.
 // Glove space: fingers point along -Z, the back of the hand is +Y, and a right thumb is on -X.

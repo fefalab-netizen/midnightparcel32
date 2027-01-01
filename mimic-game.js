@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
-import {celRamp} from './cel.js';
+import {celRamp} from './cel.js?v=0.37.0';
 
 // Keep the original timing rules; only the presentation and jaw are new.
 export function createMimicGame({parcel,onLatch,onError,onWake,size=()=>1,zone=()=>({from:.35,to:.65})}){

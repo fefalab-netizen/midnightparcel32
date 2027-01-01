@@ -1,6 +1,6 @@
 # Night desk guide
 
-Asset: `night-desk-guide.png`
+Asset: `night-desk-guide.jpg`
 
 Created using the built-in image-generation tool, September 28, 2026. Bundled locally for the poster on the lower-right pane of the physical shop window left of the door. Also shown in the Field guide dialog. The generation prompt below records the original request before the physical-window placement was clarified.
 

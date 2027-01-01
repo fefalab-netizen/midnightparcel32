@@ -1,4 +1,4 @@
-import {layout} from './parcel-layout.js';
+import {layout} from './parcel-layout.js?v=0.37.0';
 // The first night: the shop teaches itself, one parcel at a time. No clock, no coins, nothing to lose.
 // The notes are from whoever had this job before.
 export const LESSON=[

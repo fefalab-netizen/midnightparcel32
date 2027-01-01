@@ -1,6 +1,14 @@
 import * as THREE from './vendor/three.module.js';
-import {celMaterial} from './cel.js';
-import {mergeStatic} from './static-merge.js';
+import {celMaterial} from './cel.js?v=0.37.0';
+import {mergeStatic} from './static-merge.js?v=0.37.0';
+// The meadow keeps its own hours, one per shift. Always gentle, even in the rain.
+export const EVENINGS={
+ day:{name:'A bright afternoon',sky:'#80afd3',hemi:'#e3efff',ground:'#647c49',light:2.4,sun:'#c8d7ed',power:2.4,from:[-3,4,-2]},
+ dusk:{name:'Golden hour',sky:'#d99a78',hemi:'#f3dccb',ground:'#6a5f55',light:2.0,sun:'#ffcf9a',power:2.1,from:[-5,2.4,1]},
+ night:{name:'A night of fireflies',sky:'#1c2a4d',hemi:'#8fa3dc',ground:'#2c3750',light:1.5,sun:'#b9c8ff',power:1.2,from:[4,5,-3]},
+ rain:{name:'Soft rain',sky:'#7c8c98',hemi:'#b9c8d0',ground:'#4c5a50',light:2.1,sun:'#d5dfe2',power:1.0,from:[-1,5,1]}
+};
+export const eveningFor=shift=>['day','dusk','night','day','rain','dusk','night'][Math.max(0,shift-1)%7];
 export function createOutdoorSanctuary(onReturn){
  const root=new THREE.Group();
  function mesh(g,color,x,y,z){const m=new THREE.Mesh(g,celMaterial(color));m.position.set(x,y,z);root.add(m);return m;}
@@ -36,6 +44,17 @@ export function createOutdoorSanctuary(onReturn){
  const motes=new THREE.Group();portal.add(motes);for(let i=0;i<22;i++){const a=i*2.4,m=new THREE.Mesh(new THREE.IcosahedronGeometry(.018,0),new THREE.MeshBasicMaterial({color:'#e6bbff'}));m.position.set(Math.cos(a)*(.35+i%3*.08),Math.sin(a)*1.05,.05);motes.add(m);}
  const garden=new THREE.Group();root.add(garden);for(let i=0;i<7;i++){const crystal=new THREE.Mesh(new THREE.ConeGeometry(.12,.52,5),celMaterial('#b5a1da'));crystal.position.set(1.2+i*.27,.22,-6-Math.sin(i));garden.add(crystal);}
  for(const group of [garden,clouds,motes])mergeStatic(group);mergeStatic(root,{skip:[garden,clouds,portal,...ripples]});
+ // Evening things: moon or low sun, stars, fireflies, warm windows and rain.
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:'#fbeec2',fog:false}));root.add(disc);
+ const hash=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v);},stars=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:'#f3ecd0',fog:false}),240);{const at=new THREE.Vector3(),turn=new THREE.Quaternion(),big=new THREE.Vector3();for(let i=0;i<240;i++){const a=hash(i)*Math.PI*2,h=.16+hash(i+500)**1.3*1.2;at.set(Math.cos(a)*Math.cos(h)*70,Math.sin(h)*70,-10+Math.sin(a)*Math.cos(h)*70);big.setScalar(.10+hash(i+900)**3*.22);stars.setMatrixAt(i,matrix.compose(at,turn,big));}}stars.frustumCulled=false;root.add(stars);
+ const flies=new THREE.Group();root.add(flies);const flyMat=[0,1,2].map(()=>new THREE.MeshBasicMaterial({color:'#f2e58a',transparent:true}));for(let i=0;i<27;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.027),flyMat[i%3]);m.position.set((random()-.5)*9,.3+random()*1.3,-1-random()*7);m.userData.home=m.position.clone();flies.add(m);}
+ const panes=new THREE.Group();root.add(panes);{const w=new THREE.Mesh(new THREE.PlaneGeometry(.52,.59),new THREE.MeshBasicMaterial({color:'#ffce7a'}));w.position.set(4.58,1.65,-8.525);panes.add(w);const g=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.8),new THREE.MeshBasicMaterial({color:'#c98b45',transparent:true,opacity:.16,depthWrite:false}));g.rotation.x=-Math.PI/2;g.position.set(4.5,.03,-7.6);panes.add(g);}
+ const drops=170,rainSpot=Array.from({length:drops},()=>[(random()-.5)*12,random()*5,-.6-random()*9,4.5+random()*2]),rain=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(drops*6),3)),new THREE.LineBasicMaterial({color:'#dfeaf0',transparent:true,opacity:.42}));rain.frustumCulled=false;root.add(rain);
+ let evening='day',last=0;
+ function setEvening(kind){evening=EVENINGS[kind]?kind:'day';const night=evening==='night',dusk=evening==='dusk';disc.visible=night||dusk;disc.scale.setScalar(night?3.2:5.5);disc.position.set(night?13:-16,night?25:6.5,-52);disc.lookAt(0,1.5,0);disc.material.color.set(night?'#f3efd6':'#ffdf9a');stars.visible=night;flies.visible=night||dusk;panes.visible=evening!=='day';rain.visible=evening==='rain';clouds.visible=!night;return EVENINGS[evening];}
+ setEvening('day');
+ function liven(t){const dt=Math.min(.05,Math.max(0,t-last));last=t;if(flies.visible){flyMat.forEach((m,i)=>m.opacity=.35+.65*Math.max(0,Math.sin(t*1.1+i*2.1)));flies.children.forEach((m,i)=>{const h=m.userData.home;m.position.set(h.x+Math.sin(t*.4+i)*.35,h.y+Math.sin(t*.7+i*1.9)*.16,h.z+Math.cos(t*.33+i*2.3)*.35);});}
+  if(rain.visible){const a=rain.geometry.attributes.position;rainSpot.forEach((d,i)=>{d[1]-=d[3]*dt;if(d[1]<0)d[1]+=5;a.setXYZ(i*2,d[0],d[1],d[2]);a.setXYZ(i*2+1,d[0]-.012,d[1]+.17,d[2]);});a.needsUpdate=true;}}
  const bounds=new THREE.Box3();
- return {root,garden,targets:[face],touch(point){bounds.setFromObject(face);return bounds.distanceToPoint(point)<.12?face:null;},update(t){rings.forEach((r,i)=>{r.material.opacity=.65+Math.sin(t*2+i)*.25;});motes.rotation.z=t*.08;ripples.forEach((r,i)=>{r.material.opacity=.16+Math.sin(t+i)*.08;});clouds.position.x=Math.sin(t*.012)*1.5;}};
+ return {root,garden,setEvening,get evening(){return evening;},targets:[face],touch(point){bounds.setFromObject(face);return bounds.distanceToPoint(point)<.12?face:null;},update(t){liven(t);rings.forEach((r,i)=>{r.material.opacity=.65+Math.sin(t*2+i)*.25;});motes.rotation.z=t*.08;ripples.forEach((r,i)=>{r.material.opacity=.16+Math.sin(t+i)*.08;});clouds.position.x=Math.sin(t*.012)*1.5;}};
 }

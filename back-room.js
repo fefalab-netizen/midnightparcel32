@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {celMaterial,boxSurfaceUV,inkEdges,inkSilhouette} from './cel.js';
+import {celMaterial,boxSurfaceUV,inkEdges,inkSilhouette} from './cel.js?v=0.37.0';
 export function createBackRoom({onPortal,onSleep}){
  const root=new THREE.Group();root.visible=false;
  function block(x,y,z,w,h,d,color,wood=false){const geometry=new THREE.BoxGeometry(w,h,d);boxSurfaceUV(geometry,w,h,d);const mesh=new THREE.Mesh(geometry,celMaterial(color,wood?'wood':'plaster'));mesh.position.set(x,y,z);root.add(mesh);inkEdges(mesh,Math.min(.008,Math.max(.0015,Math.min(w,h,d)*.085)));return mesh;}
@@ -7,6 +7,10 @@ export function createBackRoom({onPortal,onSleep}){
  block(0,-.1,-1.6,6,.2,8,'#242925');block(0,1.8,-3.9,6,3.8,.2,'#161d1d');
  for(let row=0;row<9;row++)for(let col=0;col<10;col++){const x=-2.8+col*.61+(row%2)*.25,y=.19+row*.4;if(Math.abs(x)<.93&&y<2.35)continue;block(x,y,-3.74,.57,.36,.19,['#343b35','#3b4138','#2c3532'][(row+col)%3]);}
  for(const side of [-1,1])for(let row=0;row<9;row++)for(let col=0;col<8;col++)block(side*3,.19+row*.4,-3.5+col*.7,.16,.36,.66,['#303731','#3a4037'][(row+col)%2]);
+ // Warmth: a round rug, paper lanterns on a cord, and a few things somebody left behind.
+ {const disc=(r,y,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.012,32),celMaterial(c));m.position.set(-.1,y,.15);root.add(m);};disc(1.25,.030,'#5b3340');disc(1.08,.038,'#7d4a4a');disc(.82,.046,'#5b3340');disc(.60,.054,'#b08a5a');
+  const cord=[];for(let i=0;i<=24;i++){const f=i/24;cord.push(new THREE.Vector3(-2.7+f*5.4,2.95-.26*Math.abs(Math.sin(f*Math.PI*3)),-2.3));}root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cord),new THREE.LineBasicMaterial({color:'#1f2a2a'})));
+  ['#ffcf8a','#ffb38a','#f6e3a8','#ffc2b0','#ffcf8a','#e9c7ff'].forEach((c,i)=>{const p=cord[2+i*4],m=new THREE.Mesh(new THREE.SphereGeometry(.095,12,8),new THREE.MeshBasicMaterial({color:c}));m.position.set(p.x,p.y-.13,p.z);m.scale.y=1.2;root.add(m);block(p.x,p.y-.02,p.z,.05,.03,.05,'#4a3a2c');});}
  block(0,1.1,-3.66,1.62,2.3,.03,'#070b10');for(const x of [-.94,.94])for(let y=.18;y<1.8;y+=.36)block(x,y,-3.51,.32,.32,.4,'#535347');
  const arch=new THREE.Mesh(new THREE.TorusGeometry(.94,.16,6,18,Math.PI),celMaterial('#535347','plaster'));inkEdges(arch,.005,35);arch.position.set(0,1.75,-3.5);root.add(arch);
  for(let row=0;row<9;row++)for(let col=0;col<7;col++)block(-2.7+col*.8+(row%2)*.15,.008,-3.5+row*.7,.74,.025,.64,(row+col)%3?'#383e35':'#47493b');
@@ -28,7 +32,7 @@ export function createBackRoom({onPortal,onSleep}){
  block(.27,1.33,-.57,.12,.15,.12,'#665442');
  const rings=[];for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.11+i*.015,.007,5,32),new THREE.MeshBasicMaterial({color:'#e8b0ff'}));ring.position.copy(bottle.position);ring.rotation.set(i*.6,i*.8,0);root.add(ring);rings.push(ring);}
  const glow=new THREE.PointLight('#b57dff',2,2.2);glow.position.copy(bottle.position);root.add(glow);
- block(.79,.99,-.57,.08,.25,.08,'#dbbd7e');orb(.79,1.16,-.57,.035,'#ffdc91',.6,1.6,.6);const candle=new THREE.PointLight('#ffd29c',5,5);candle.position.set(.79,1.22,-.57);root.add(candle);
+ block(.79,.99,-.57,.08,.25,.08,'#dbbd7e');orb(.79,1.16,-.57,.035,'#ffdc91',.6,1.6,.6);const candle=new THREE.PointLight('#ffc98a',8,8);candle.position.set(.79,1.22,-.57);root.add(candle);
  const web=[];for(const x of [-2.9,2.9])for(let i=0;i<7;i++){web.push(new THREE.Vector3(x,3.5,-3.5),new THREE.Vector3(x-Math.sign(x)*(.3+i*.16),2.2+i*.16,-3.4));}const lines=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(web),new THREE.LineBasicMaterial({color:'#857f69',transparent:true,opacity:.27}));root.add(lines);
  const bounds=[new THREE.Box3().setFromObject(bottle),new THREE.Box3().setFromObject(bed)];
  return {root,targets:[bottle,bed],moving:rings,touch(point){const index=bounds.findIndex(b=>b.distanceToPoint(point)<.065);return index<0?null:[bottle,bed][index];},update(t){rings.forEach((ring,i)=>{ring.rotation.z=t*(.3+i*.13);ring.rotation.y=i*.8+t*.12;});glow.intensity=1.8+Math.sin(t*2)*.3;}};

@@ -11,7 +11,7 @@ function copy(file,name=path.basename(file)){
  if(/\.(js|mjs|html|css)$/.test(name)){
   let text=content.toString('utf8');
   text=text.replace(/(['"`])(\.{1,2}\/[^'"`\r\n]+)\1/g,(_,quote,url)=>quote+'./'+url.slice(url.lastIndexOf('/')+1)+quote);
-  if(name==='index.html')text=text.replaceAll('assets/night-desk-guide.png','night-desk-guide.png');
+  if(name==='index.html')text=text.replaceAll('assets/night-desk-guide.jpg','night-desk-guide.png');
   content=Buffer.from(text);
  }
  fs.writeFileSync(path.join(output,name),content);

@@ -1,45 +1,54 @@
 import * as THREE from './vendor/three.module.js';
-import { Game, freshSave, validateSave, PRICES, NIGHTS, nightFor, latchZone, CUSTOMERS, TRAITS, BOSSES, bossFor } from './core.js?v=0.32.0';
-import {SHAPES} from './parcel-layout.js';
-import {createParcelBuilder} from './parcel-build.js';
-import {createDeskFeedback,createLedger,LAMP} from './desk-feedback.js';
-import {createEchoGame,NOTES} from './echo-game.js';
-import {addSeam,animateSeam,realMark,createBossPlank,createHeavyTurn,createTrophyStand} from './boss-box.js';
-import {CATALOGUE,SHOP_KEYS,SKILLS} from './shop-catalogue.js';
-import {createShopGrowth} from './shop-growth.js';
-import {addChapel,animateChapel,addEyes,createChoirNotes,createLineup,createKeepsakes} from './boss-scenes.js';
-import {createCustodianBook,createHourglass} from './custodian-book.js';
-import {createGlove,seatGlove,readPose,POSES,GLOVES,gloveOwned} from './gloves.js';
-import {createNote,createGhostHand,createGloveLine} from './lesson-scene.js';
-import {uvLight} from './uv-lantern.js';
-import {createParcelSenses} from './parcel-senses.js';
-import {mergeStatic,mergeJoints} from './static-merge.js';
-import { createCustomer } from './customer.js?v=0.32.0';
-import { celMaterial, boxSurfaceUV, inkEdges, inkSilhouette } from './cel.js';
-import {loadCardboardImp} from './cardboard-imp.js?v=0.18.0';
-import {createShopWeather} from './shop-weather.js?v=0.32.0';
-import {createShopAudio} from './shop-audio.js?v=0.32.0';
-import {rememberPet,recordCareMemory} from './pet-keepsakes.js';
-import {createPetNaming} from './pet-naming.js';
-import {createPetSocial} from './pet-social.js';
-import {createPetRewards} from './pet-rewards.js?v=0.18.0';
-import {createPetCard} from './pet-card.js?v=0.18.0';
-import {OTTY_REWARDS,petMood} from './pet-progress.js';
-import {createPetCorner} from './pet-corner.js?v=0.18.0';
-import {createPetHandling} from './pet-handling.js?v=0.18.0';
-import {loadOtty} from './otty.js?v=0.18.0';
-import {createMimicGame} from './mimic-game.js?v=0.32.0';
-import {loadMawhound} from './mawhound.js?v=0.14.1';
-import {createMawhoundSigil,renderSigilAwakening} from './sigil.js?v=0.14.0';
+import { Game, freshSave, validateSave, PRICES, NIGHTS, nightFor, latchZone, CUSTOMERS, TRAITS, BOSSES, bossFor } from './core.js?v=0.37.0';
+import {SHAPES} from './parcel-layout.js?v=0.37.0';
+import {createParcelBuilder} from './parcel-build.js?v=0.37.0';
+import {createDeskFeedback,createLedger,LAMP} from './desk-feedback.js?v=0.37.0';
+import {createEchoGame,NOTES} from './echo-game.js?v=0.37.0';
+import {addSeam,animateSeam,realMark,createBossPlank,createHeavyTurn,createTrophyStand} from './boss-box.js?v=0.37.0';
+import {CATALOGUE,SHOP_KEYS,SKILLS} from './shop-catalogue.js?v=0.37.0';
+import {createShopGrowth} from './shop-growth.js?v=0.37.0';
+import {addChapel,animateChapel,addEyes,createChoirNotes,createLineup,createKeepsakes} from './boss-scenes.js?v=0.37.0';
+import {createCustodianBook,createHourglass} from './custodian-book.js?v=0.37.0';
+import {createGlove,seatGlove,readPose,POSES,GLOVES,gloveOwned} from './gloves.js?v=0.37.0';
+import {createNote,createGhostHand,createGloveLine} from './lesson-scene.js?v=0.37.0';
+import {loadSettings,keepSettings,step as stepSetting,slotKey,MODES} from './settings.js?v=0.37.0';
+import {createSettingsBoard,createSpeedReadout,createTitle} from './settings-board.js?v=0.37.0';
+import {createLetters,createSpeech} from './letters.js?v=0.37.0';
+import {THANKS,SHOCK,openLetters} from './story.js?v=0.37.0';
+import {today,dayLabel,shareText} from './daily.js?v=0.37.0';
+import {PAGES} from './collection.js?v=0.37.0';
+import {createDoorVisitor} from './door-visitor.js?v=0.37.0';
+import {uvLight} from './uv-lantern.js?v=0.37.0';
+import {createParcelSenses} from './parcel-senses.js?v=0.37.0';
+import {mergeStatic,mergeJoints} from './static-merge.js?v=0.37.0';
+import { createCustomer } from './customer.js?v=0.37.0';
+import { celMaterial, boxSurfaceUV, inkEdges, inkSilhouette } from './cel.js?v=0.37.0';
+import {loadCardboardImp} from './cardboard-imp.js?v=0.37.0';
+import {createShopWeather} from './shop-weather.js?v=0.37.0';
+import {createShopAudio} from './shop-audio.js?v=0.37.0';
+import {rememberPet,recordCareMemory} from './pet-keepsakes.js?v=0.37.0';
+import {createPetNaming} from './pet-naming.js?v=0.37.0';
+import {createPetSocial} from './pet-social.js?v=0.37.0';
+import {createPetRewards} from './pet-rewards.js?v=0.37.0';
+import {createPetCard} from './pet-card.js?v=0.37.0';
+import {createPetPlay,joinRewards} from './pet-play.js?v=0.37.0';
+import {REWARDS,petMood} from './pet-progress.js?v=0.37.0';
+import {createPetCorner} from './pet-corner.js?v=0.37.0';
+import {createPetHandling} from './pet-handling.js?v=0.37.0';
+import {loadOtty} from './otty.js?v=0.37.0';
+import {createMimicGame} from './mimic-game.js?v=0.37.0';
+import {loadMawhound} from './mawhound.js?v=0.37.0';
+import {createMawhoundSigil,renderSigilAwakening} from './sigil.js?v=0.37.0';
 
-import {createWardGame} from './ward-game.js?v=0.32.0';
-import {createPowderGame} from './powder-game.js?v=0.32.0';
-import {createCounterTools} from './counter-tools.js?v=0.32.0';
-import {createBackRoom} from './back-room.js?v=0.32.0';
-import {createOutdoorSanctuary} from './sanctuary-world.js?v=0.32.0';
+import {createWardGame} from './ward-game.js?v=0.37.0';
+import {createPowderGame} from './powder-game.js?v=0.37.0';
+import {createCounterTools} from './counter-tools.js?v=0.37.0';
+import {createBackRoom} from './back-room.js?v=0.37.0';
+import {createOutdoorSanctuary,eveningFor} from './sanctuary-world.js?v=0.37.0';
 
 const $ = id => document.getElementById(id);
-const SAVE = 'midnight-parcel-webxr-v1';
+const SAVE_BASE = 'midnight-parcel-webxr-v1',VERSION='0.37.0';
+let settings=loadSettings(),SAVE=slotKey(SAVE_BASE,settings.slot);
 let developerEnabled = false;
 let storageNote = '', stored;
 try { const raw = localStorage.getItem(SAVE); if (raw){const parsed=JSON.parse(raw);stored = validateSave(parsed);if(parsed.version<7){try{if(!localStorage.getItem(SAVE+'-backup-v'+parsed.version))localStorage.setItem(SAVE+'-backup-v'+parsed.version,raw);storageNote='Companion progress preserved · old save backed up';}catch{storageNote='Sigil progress converted in memory; browser could not write a backup.';}}} }
@@ -56,7 +65,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
 catch { $('error').hidden = false; $('error').textContent = 'WebGL could not start. Enable hardware acceleration or open this page in a WebGL-capable browser.'; throw Error('WebGL unavailable'); }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6)); renderer.xr.enabled = true;
-renderer.xr.setReferenceSpaceType('local-floor'); renderer.xr.setFramebufferScaleFactor(1);
+renderer.xr.setReferenceSpaceType('local-floor'); renderer.xr.setFramebufferScaleFactor(settings.picture);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('world').appendChild(renderer.domElement);
 const hemi = new THREE.HemisphereLight('#7189a6', '#0a101b', .65); scene.add(hemi);
@@ -127,13 +136,25 @@ sign(doorHinge,'NIGHT DELIVERIES',.72,2.06,.08,1,.16,'#bfb38d');
 ball(doorHinge,1.27,1.2,.12,.046,'#b99b62');
 box(room,0,.018,-3.6,1.55,.035,.65,'#493f34');
 // Original grey/violet customer, with jointed limbs and an angular sculpted face.
-const figures=Object.fromEntries(Object.keys(CUSTOMERS).map(kind=>[kind,createCustomer(kind)]));for(const f of Object.values(figures)){room.add(f.root);f.root.visible=false;}
+const figures=Object.fromEntries([...Object.keys(CUSTOMERS),'custodian'].map(kind=>[kind,createCustomer(kind)]));for(const f of Object.values(figures)){room.add(f.root);f.root.visible=false;}
 let customerModel=figures.regular,customer=customerModel.root;
 const carried=new THREE.Group();carried.position.set(0,.99,.36);customer.add(carried);
 const customerLight=new THREE.PointLight('#c0b4ef',2.3,2.4,2);customerLight.position.set(0,1.85,-1.18);room.add(customerLight);
 const waitingParcels=new THREE.Group();room.add(waitingParcels);
-let shownVisit=0,shownQueue=-1,doorHeard=false,lastStep=-1,greeted=false;
+let shownWatch='',shownVisit=0,shownQueue=-1,doorHeard=false,lastStep=-1,greeted=false;
 function stack(group,count,onDesk=false){disposeGroup(group);for(let i=0;i<count;i++){box(group,onDesk?-.94:0,(onDesk?1.17:.08)+i*.15,onDesk?-.96:0,.40,.14,.29,['#ae8a65','#82958b','#8a7171'][i],true);box(group,onDesk?-.94:0,(onDesk?1.17:.08)+i*.15,onDesk?-.808:.15,.055,.14,.006,'#b9a27b');}}
+// With more than one parcel, the customer steps aside and watches the first. They notice how it goes.
+const visitor=createDoorVisitor(doorHinge),speech=createSpeech();room.add(speech.root);let watch=null,thanked=0;
+function watchReact(kind){if(!watch||watch.leaving)return;watch.react=kind;watch.reactAge=0;const who=watch.model.kind;if(kind==='thanks')speech.say(THANKS[who]?.[thanked++%2],watch.model,2.2);else{ambience.flinch();speech.say(SHOCK[who],watch.model,1.8);}if(kind!=='flinch')watch.done=1.3;}
+function updateWatch(dt){
+ const w=watch;if(!w)return;
+ if(game.phase!=='shift'||game.boss||game.delivery&&figures[game.delivery.customer]===w.model&&game.delivery.id!==w.visit){if(!(game.delivery&&figures[game.delivery.customer]===w.model))w.model.root.visible=false;watch=null;return;}
+ if(game.paused)return;w.age+=dt;w.reactAge+=dt;const r=w.model.root,pulse=w.react?Math.max(0,1-w.reactAge/1.0):0;if(w.done!==undefined&&!w.leaving){w.done-=dt;if(w.done<=0)w.leaving=.001;}if(w.age>34&&!w.leaving)w.leaving=.001;
+ r.visible=true;const k=THREE.MathUtils.smoothstep(w.age,0,1.3);
+ if(!w.leaving){r.position.set(.84*k,0,-1.8-.42*k-(w.react&&w.react!=='thanks'?.16*pulse:0));r.rotation.y=-.42*k;w.model.animate(elapsed,{walking:w.age<1.2,nod:w.react==='thanks'?Math.max(0,Math.sin(w.reactAge*9))*pulse:0,shock:w.react&&w.react!=='thanks'?pulse:0});return;}
+ w.leaving+=dt;const t=w.leaving/2.3,a=THREE.MathUtils.smoothstep(t,0,.35),b=THREE.MathUtils.clamp((t-.25)/.75,0,1);if(!w.opened&&!game.delivery){w.opened=true;ambience.door(true);}r.position.set(.84*(1-a),0,-2.22-2.4*b);r.rotation.y=-.42+(Math.PI+.42)*a;w.model.animate(elapsed,{walking:true});if(!game.delivery)doorHinge.rotation.y=-1.45*Math.min(1,t*4,Math.max(0,(1.12-t)*8));
+ const s=Math.floor(w.leaving*2.4);if(s!==w.step){w.step=s;ambience.footstep([r.position.x,0,r.position.z],s%2);}if(t>=1.1){r.visible=false;watch=null;if(!game.delivery){doorHinge.rotation.y=0;ambience.door(false);}}
+}
 function animateDelivery(){
   const d=game.delivery,kind=d&&figures[d.customer]?d.customer:'regular';
   if(d&&figures[kind]!==customerModel){customer.visible=false;customerModel=figures[kind];customer=customerModel.root;customer.add(carried);}
@@ -143,13 +164,14 @@ function animateDelivery(){
     const visitKey=`${game.save.shift}:${d.id}`;
     if(shownVisit!==visitKey){shownVisit=visitKey;doorHeard=false;greeted=false;stack(carried,d.count);}
     const t=d.elapsed,walkIn=THREE.MathUtils.clamp((t-.65)/2,0,1),walkOut=THREE.MathUtils.clamp((t-4.1)/2.2,0,1);
-    const walkingNow=(t>.65&&t<2.65)||(t>4.1&&t<6.3);if(t>2.75&&!greeted){greeted=true;ambience.greet(kind,[0,1.5,-1.8]);}if(!doorHeard){doorHeard=true;ambience.door(true);}if(t>7&&doorHeard!=='shut'){doorHeard='shut';ambience.door(false);}if(walkingNow&&!game.paused){const s=Math.floor(t*2.4);if(s!==lastStep){lastStep=s;ambience.footstep([0,0,customer.position.z],s%2);}}
+    const walkingNow=(t>.65&&t<2.65)||(t>4.1&&t<6.3);if(t>2.75&&!greeted){greeted=true;ambience.greet(kind,[0,1.5,-1.8]);speech.say(d.line,customerModel,3.2);}if(!doorHeard){doorHeard=true;ambience.door(true);}if(t>7&&doorHeard!=='shut'){doorHeard='shut';ambience.door(false);}if(walkingNow&&!game.paused){const s=Math.floor(t*2.4);if(s!==lastStep){lastStep=s;ambience.footstep([0,0,customer.position.z],s%2);}}
     doorHinge.rotation.y=-1.45*Math.min(1,t/.65,Math.max(0,(7.2-t)/.8));
     customer.position.set(0,0,t<4.1?THREE.MathUtils.lerp(-4.55,-1.8,walkIn):THREE.MathUtils.lerp(-1.8,-4.55,walkOut));
     customer.rotation.y=t<3.7?0:Math.PI*THREE.MathUtils.clamp((t-3.7)/.4,0,1);
     const walking=(t>.65&&t<2.65)||(t>4.1&&t<6.3),handoff=Math.max(0,1-Math.abs(t-3)/.35);
     customerModel.animate(t,{walking,carrying:!d.arrived,handoff});
     carried.visible=!d.arrived;carried.position.z=.36+handoff*.19;
+    if(d.count>1&&t>=3.7&&!game.endless){if(watch?.visit!==d.id&&t<5&&shownWatch!==visitKey){if(watch)watch.model.root.visible=false;shownWatch=visitKey;watch={model:customerModel,visit:d.id,age:0,reactAge:9};}doorHinge.rotation.y=-1.45*Math.max(0,Math.min(1,(5.2-t)/.9));if(t>5.2&&doorHeard===true){doorHeard='shut';ambience.door(false);}if(watch?.visit!==d.id)customer.visible=false;}
   }
   const count=game.phase==='shift'?(game.batchRemaining||0):0;
   if(shownQueue!==count){shownQueue=count;stack(waitingParcels,count,true);}
@@ -171,6 +193,13 @@ sign(backRoom.root,'REST · BEGIN NEXT SHIFT',1.08,.90,.95,1.05,.13);
 const ledger=createLedger();backRoom.root.add(ledger.root);
 const custodianBook=createCustodianBook({onTurn:()=>ambience.page()}),hourglass=createHourglass({onStart:endlessNight});const gloveLine=createGloveLine({onPick:pickGlove,onLesson:replayLesson});backRoom.root.add(custodianBook.root,hourglass.root,gloveLine.root);
 sign(hourglass.root,'ENDLESS NIGHT',0,1.26,0,.46,.075,'#d8b1ff');
+const letters=createLetters({onOpen:()=>{if(letters.show(game.save)){ambience.letter();sync(true);}},onRead:n=>{if(n>(game.save.letters||0)){game.save.letters=n;save();}ambience.page();},onClose:()=>{letters.hide();ambience.page();sync(true);}});backRoom.root.add(letters.root,letters.sheet);
+const postcard=canvasPlane(backRoom.root,.24,.16,-1.27,1.33,-.06,(c,W,H)=>{c.fillStyle='#bfe0e6';c.fillRect(0,0,W,H);c.fillStyle='#3f8aa0';c.fillRect(0,H*.55,W,H*.45);c.fillStyle='#f6e3a8';c.beginPath();c.arc(W*.76,H*.28,H*.13,0,7);c.fill();c.fillStyle='#f2efe2';for(const [x,h] of [[.10,.28],[.22,.20],[.34,.33]]){c.fillRect(W*x,H*(.56-h),W*.10,H*h);}c.fillStyle='#9c3f3c';for(const [x,h] of [[.10,.28],[.22,.20],[.34,.33]]){c.beginPath();c.moveTo(W*(x-.01),H*(.56-h));c.lineTo(W*(x+.05),H*(.46-h));c.lineTo(W*(x+.11),H*(.56-h));c.fill();}c.fillStyle='#fff';c.font=`italic bold ${H*.13}px Georgia`;c.textAlign='center';c.fillText('Arrived safely',W/2,H*.86);},512);postcard.rotation.y=1.18;
+const settingsPlate=canvasPlane(backRoom.root,.36,.105,-.25,.72,-.70,(c,W,H)=>{c.fillStyle='#4a3a2c';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45f';c.lineWidth=14;c.strokeRect(7,7,W-14,H-14);c.fillStyle='#f0d193';c.font=`bold ${H*.5}px Georgia`;c.textAlign='center';c.textBaseline='middle';c.fillText('SETTINGS',W/2,H/2);},512);settingsPlate.userData.run=()=>openSettings();
+const dailyBoard=canvasPlane(backRoom.root,.78,.26,-.12,2.36,-1.55,()=>{},900);let dailyShown='';
+function paintDaily(){const day=today(),d=game.save.daily,open=game.dailyOpen,key=day+'|'+d.day+'|'+d.best+'|'+open;if(key===dailyShown)return;dailyShown=key;const k=dailyBoard.userData.canvas,c=k.getContext('2d'),W=k.width,H=k.height;c.fillStyle='#3b2347';c.fillRect(0,0,W,H);c.strokeStyle='#c9a45f';c.lineWidth=12;c.strokeRect(8,8,W-16,H-16);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f6e3a8';c.font=`bold ${H*.25}px Georgia`;c.fillText('TONIGHT’S CHALLENGE',W/2,H*.36,W*.9);c.fillStyle=open?'#d8b1ff':'#8d84a6';c.font=`${H*.16}px Georgia`;c.fillText(!open?'Opens from shift 5':d.day===day?`${dayLabel(day)}  ·  your best: ${d.best}`:`${dayLabel(day)}  ·  the same parcels for everyone`,W/2,H*.69,W*.9);dailyBoard.material.map.needsUpdate=true;}
+function dailyNight(){if(!['backroom','summary'].includes(game.phase))return;if(!game.dailyOpen){game.message='Tonight’s challenge opens from shift 5.';return;}save();ambience.sleep();game.startDaily(today());tone();}
+dailyBoard.userData.run=dailyNight;
 function endlessNight(){if(!['backroom','summary'].includes(game.phase))return;if(!game.endlessOpen){game.message='The sand will not fall yet. The endless night opens after your first boss night, from shift 6.';return;}save();ambience.sleep();game.startEndless();tone();}
 const outdoorSanctuary=createOutdoorSanctuary(goBackRoom);petRoom.add(outdoorSanctuary.root);
 const garden=outdoorSanctuary.garden;
@@ -203,7 +232,9 @@ const petFeedbackTimes=new Map();
 function petFeedback(kind,owner){const now=performance.now(),key=kind+':'+(owner?.userData?.feedbackId??'mouse');if(now-(petFeedbackTimes.get(key)||-1000)<(kind==='stroke'?220:65))return;petFeedbackTimes.set(key,now);ambience.interaction(kind);const profiles={lift:[.12,65],land:[.17,65],bite:[.10,35],stroke:[.06,25],bubble:[.09,30],punch:[.22,55]};const p=profiles[kind];if(p&&owner?.userData?.source){try{const pad=owner.userData.source.gamepad,actuator=pad?.hapticActuators?.[0];if(actuator)Promise.resolve(actuator.pulse(...p)).catch(()=>{});else if(pad?.vibrationActuator)Promise.resolve(pad.vibrationActuator.playEffect('dual-rumble',{duration:p[1],strongMagnitude:p[0],weakMagnitude:p[0]})).catch(()=>{});}catch{}}}
 const petHandling=createPetHandling({onFeedback:petFeedback,parent:petsGroup,getPet:()=>mawhoundController,canGrab:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!petCorner.busy&&!petRewards.busy});
 const petCorner=createPetCorner({getPet:()=>mawhoundController,canCare:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!!mawhoundController&&!petHandling.busy&&!petRewards.busy,onCare:applyCare,onMessage:careMessage,onSound:()=>ambience.pet(),onFeedback:petFeedback});petsGroup.add(petCorner.root);
-const petRewards=createPetRewards({getPet:()=>mawhoundController,getRecord:()=>game.pet,getLevel:()=>game.petLevel,canUse:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!!mawhoundController&&!petHandling.busy&&!petCorner.busy,onCare:applyCare,onMessage:careMessage,onSave:save,onSound:()=>ambience.pet(),onFeedback:petFeedback,onArtwork:keepPainting});petsGroup.add(petRewards.root);
+const petToys={getPet:()=>mawhoundController,getRecord:()=>game.pet,getLevel:()=>game.petLevel,canUse:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!!mawhoundController&&!petHandling.busy&&!petCorner.busy,onCare:applyCare,onMessage:careMessage,onSave:save,onSound:()=>ambience.pet(),onFeedback:petFeedback};
+const petPlay=createPetPlay({...petToys,onHowl:()=>ambience.petHowl()});petsGroup.add(petPlay.root);
+const ottyRewards=createPetRewards({getPet:()=>mawhoundController,getRecord:()=>game.pet,getLevel:()=>game.petLevel,canUse:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!!mawhoundController&&!petHandling.busy&&!petCorner.busy,onCare:applyCare,onMessage:careMessage,onSave:save,onSound:()=>ambience.pet(),onFeedback:petFeedback,onArtwork:keepPainting});petsGroup.add(ottyRewards.root);const petRewards=joinRewards(ottyRewards,petPlay);
 const petSocial=createPetSocial({parent:petsGroup,getPet:()=>mawhoundController,getRecord:()=>game.pet,isReady:()=>game.phase==='sanctuary'&&game.petAwakened&&game.pet.awakeningSeen&&!!mawhoundController,isBusy:()=>petHandling.busy||petCorner.busy||petRewards.busy||sanctuaryView==='rename'||sanctuaryView==='tricks',getCamera:()=>camera,onMessage:careMessage,onGreeting:()=>{ambience.pet();rememberPet(game.pet,'greeting','Our first hello',game.save.shift);save();},onInvitation:(kind,point)=>{careInvitation=kind;petCorner.invite(kind,point);},onCarryToy:point=>petCorner.carryToy(point)});
 const petCard=createPetCard($('pet-card'));petRoom.add(petCard.root);
 const petNaming=createPetNaming({form:$('pet-name-form'),onSave:name=>{game.pet.nickname=name;game.pet.name=name;sanctuaryView='pet';save();updatePetBadge();game.message=name+' — that sounds like home.';sync(true);},onCancel:()=>{sanctuaryView='pet';sync(true);},onSound:()=>ambience.feedback(true)});petRoom.add(petNaming.root);
@@ -240,13 +271,35 @@ let gloveArmed='',gloveArmedUntil=0;
 function pickGlove(key){
  const g=GLOVES[key];if(!g||!['backroom','summary'].includes(game.phase))return;gloveLine.swing(key);
  if(!gloveOwned(game.save,key)){if(!g.price){game.message=`${g.name}: ${g.how}`;ambience.feedback(false);return;}if(game.save.money<g.price){game.message=`${g.name} cost ${g.price} coins. You have ${game.save.money}.`;ambience.feedback(false);return;}if(gloveArmed!==key||performance.now()>gloveArmedUntil){gloveArmed=key;gloveArmedUntil=performance.now()+6000;game.message=`${g.name}, ${g.price} coins. Touch them again to buy.`;ambience.feedback(true);return;}game.save.money-=g.price;game.save.gloves.push(key);ambience.register();}
+ if(Object.keys(GLOVES).every(k=>gloveOwned(game.save,k)))game.deed('gloves');
  gloveArmed='';game.save.glove=key;game.message=`You are wearing: ${g.name}.`;ambience.glove();save();
 }
 function replayLesson(){if(game.startLesson()){turned=0;ambience.page();}}
+// Settings: one board for every room. Opening it during a shift pauses the clock.
+const settingsBoard=createSettingsBoard({onStep:changeSetting,onClose:closeSettings});scene.add(settingsBoard.root);const speedReadout=createSpeedReadout(camera);
+const titleSign=createTitle(VERSION);titleSign.scale.multiplyScalar(.9);titleSign.position.x-=.06;titleSign.position.y-=.10;room.add(titleSign);let settingsPaused=false;
+function bookLabels(){return [1,2,3].map(n=>{if(n===settings.slot)return `shift ${game.save.shift}, ${game.save.money} coins`;try{const s=JSON.parse(localStorage.getItem(slotKey(SAVE_BASE,n)));return s?`shift ${s.shift}, ${s.money} coins`:'empty';}catch{return 'empty';}});}
+function openSettings(){if(settingsBoard.open)return;if(game.phase==='shift'){settingsPaused=game.paused;game.paused=true;powderGame.cancel();wardGame.cancel();}heavy.clear();if(heldBy)resetParcel();ambience.page();settingsBoard.show(settings,bookLabels());sync(true);}
+function closeSettings(){if(!settingsBoard.open)return;settingsBoard.hide();if(game.phase==='shift')game.paused=settingsPaused;ambience.page();sync(true);}
+function changeSetting(key,by){
+ if(key==='slot'&&(game.phase==='shift'||game.realSave)){game.message='Finish or close the shift before changing books.';ambience.feedback(false);return;}
+ const before=settings;settings=stepSetting(settings,key,by);if(key==='slot'){save();keepSettings(settings);SAVE=slotKey(SAVE_BASE,settings.slot);loadBook();}
+ applySettings(before);keepSettings(settings);ambience.feedback(true);if(key==='buzz')buzz(.6,120);if(key==='mode')game.message=`${MODES[settings.mode].name} nights from the next shift on. ${MODES[settings.mode].note}`;if(key==='picture'&&renderer.xr.isPresenting)game.message='The picture changes the next time you enter VR.';settingsBoard.refresh(settings,bookLabels());
+}
+function applySettings(before=null){
+ ambience.setLevels(settings.music/10,settings.effects/10);game.nextMode=settings.mode;const left=settings.hand==='left';toolsOnCounter.mirror(left);growth.mirror(left);shopStatus.position.x=left?1.31:-1.31;
+ if(before&&renderer.xr.isPresenting)rig.position.y+=(settings.height-before.height)*.05;if(!renderer.xr.isPresenting)renderer.xr.setFramebufferScaleFactor(settings.picture);
+}
+// Swap in another save book, or a restored backup.
+function loadBook(raw=null){let next=null;try{const text=raw??localStorage.getItem(SAVE);if(text)next=validateSave(JSON.parse(text));}catch{if(raw!==null)return false;}
+ petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();toolsOnCounter.cancel();resetParcel();careInvitation=null;albumIndex=0;sanctuaryView='home';revealTime=-1;mawhoundTricks=false;const fresh=new Game(next||freshSave());Object.assign(game,fresh,{nextMode:settings.mode});game.lesson=null;stored=next;rebuildPets();sync(true);return true;}
+function downloadBackup(){save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(game.save)],{type:'application/json'}));a.download=`midnight-parcel-book${settings.slot}-shift${game.save.shift}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+async function restoreBackup(file){if(!file)return;if(game.phase==='shift'){game.message='Close the shift before loading a backup.';sync(true);return;}const text=await file.text();if(loadBook(text)){save();game.message='Backup loaded. Welcome back.';}else game.message='That file is not a Midnight Parcel backup. Nothing was changed.';sync(true);}
+$('settings').onclick=()=>settingsBoard.open?closeSettings():openSettings();$('backup').onclick=downloadBackup;$('restore').onclick=()=>$('restore-file').click();$('restore-file').onchange=e=>{restoreBackup(e.target.files[0]);e.target.value='';};
 let resetUntil=0;
 const resetButton=canvasPlane(scene,.65,.22,-3.15,1.18,.15,()=>{},512);
 function paintReset(){const c=resetButton.userData.canvas,ctx=c.getContext('2d');ctx.fillStyle='#301c24';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#bb8a79';ctx.lineWidth=8;ctx.strokeRect(4,4,c.width-8,c.height-8);ctx.fillStyle='#f4dcc3';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 36px Georgia';ctx.fillText(resetUntil?'CONFIRM RESET':'RESET PROGRESS',c.width/2,c.height/2,c.width*.94);resetButton.material.map.needsUpdate=true;$('reset-progress').textContent=resetUntil?'Confirm reset — all progress':'Reset progress';}
-function resetProgress(){if(performance.now()>resetUntil){resetUntil=performance.now()+6000;paintReset();return;}petSocial.cancel();petRewards.cancel();careInvitation=null;albumIndex=0;sanctuaryView='home';petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();toolsOnCounter.cancel();resetParcel();Object.assign(game,new Game(freshSave()));stored=null;revealTime=-1;mawhoundTricks=false;for(const entry of companions.values())if(entry.controller){entry.controller.setAutonomous(false);entry.controller.root.position.set(0,0,0);entry.controller.setRoamBounds({minX:-.8,maxX:.7,minZ:-1.5,maxZ:.2});}resetUntil=0;paintReset();rebuildPets();save();sync(true);}
+function resetProgress(){if(performance.now()>resetUntil){resetUntil=performance.now()+6000;paintReset();return;}petSocial.cancel();petRewards.cancel();careInvitation=null;albumIndex=0;sanctuaryView='home';petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();toolsOnCounter.cancel();resetParcel();Object.assign(game,new Game(freshSave()),{nextMode:settings.mode});stored=null;revealTime=-1;mawhoundTricks=false;for(const entry of companions.values())if(entry.controller){entry.controller.setAutonomous(false);entry.controller.root.position.set(0,0,0);entry.controller.setRoamBounds({minX:-.8,maxX:.7,minZ:-1.5,maxZ:.2});}resetUntil=0;paintReset();rebuildPets();save();sync(true);}
 resetButton.userData.run=resetProgress;$('reset-progress').onclick=resetProgress;paintReset();
 // Parcel meshes and decals are rebuilt only when a parcel changes.
 const parcel = new THREE.Group();scene.add(parcel);
@@ -280,7 +333,7 @@ for(const x of [-.24,.24]){const cord=cylinder(room,-1.72+x*.75,2.88,-1.15-x*.66
 function paintLookalikes(){for(const canvas of [lookalikes.userData.canvas,$('lookalikes')]){if(!canvas)continue;parcelBuilder.drawCard(canvas.getContext('2d'),canvas.width,canvas.height);}lookalikes.material.map.needsUpdate=true;}
 const deskFeedback=createDeskFeedback({parcel,lamp:deskLight,scene});room.add(deskFeedback.root);
 const senses=createParcelSenses({parcel,onGrowl:()=>{ambience.growl('parcel',.07,1.3,56);if(heldBy)buzz(.18,420,heldBy);},onFrost:()=>{ambience.frost();if(heldBy)buzz(.06,260,heldBy);},onPulse:()=>{ambience.pulse(heldBy?1:.55);if(heldBy){buzz(.34,60,heldBy);setTimeout(()=>{if(heldBy)buzz(.20,50,heldBy);},210);}}});scene.add(senses.root);
-function buzz(strength,duration,only=null){for(const c of controllers)if(!only||c===only)try{Promise.resolve(c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse(strength,duration)).catch(()=>{});}catch{}}
+function buzz(strength,duration,only=null){strength*=settings.buzz/2;if(strength<=0)return;for(const c of controllers)if(!only||c===only)try{Promise.resolve(c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse(strength,duration)).catch(()=>{});}catch{}}
 game.onEvent=(kind,d)=>{
  if(kind==='noteTaken'){ambience.page();ambience.lampOn();turned=0;}
  if(kind==='lessonStep'){turned=0;if(game.step?.key==='end'){knocks=0;setTimeout(()=>{if(game.step?.key==='end')ambience.bossKnock(0);},1500);setTimeout(()=>{if(game.step?.key==='end')ambience.bossKnock(1);},2600);}}
@@ -303,6 +356,10 @@ game.onEvent=(kind,d)=>{
  if(kind==='burst'){deskFeedback.burst(d.coins,d.text);ambience.burst();buzz(1,320);}
  if(kind==='slipped'){deskFeedback.paid(d.coins,0,false,d.text);ambience.slipped();buzz(.5,200);}
  if(kind==='arrived')ambience.drop();
+ if(kind==='solved'||kind==='half')watchReact('thanks');if(kind==='burst'||kind==='slipped')watchReact('shock');if(kind==='upset')watchReact('flinch');
+ if(kind==='visitor'){visitor.start();ambience.visitor();if(!watch)customer.visible=false;buzz(.5,160);setTimeout(()=>buzz(.3,90),900);}
+ if(kind==='deed'){const e=PAGES.find(p=>p.key==='deeds').entries.find(q=>q[0]===d.id);setTimeout(()=>{ambience.deed();if(room.visible)deskFeedback.announce('DEED: '+e[1].toUpperCase(),'#f6cf76',58);else{game.message=`Deed written in the book: ${e[1]}.`;sync(true);}},1500);}
+ if(kind==='ending'){deskFeedback.scatter();deskFeedback.paid(d.coins,0,true);ambience.ending(d.kind);deskFeedback.announce(d.kind==='sent'?'GOODBYE, MARA':'WELCOME HOME','#ffe3a8',62);buzz(.4,500);save();}
  if(kind==='goal'){ambience.goal();buzz(.3,160);}
  if(kind==='sniffed'){ambience.sniffed(d.trouble);deskFeedback.announce(d.trouble?'TROUBLE!':'ORDINARY',d.trouble?'#ff9183':'#a8e6ad');buzz(.15,90);}
  if((kind==='solved'||kind==='slipped')&&deskFeedback.depart(body=>{const holder=new THREE.Group();holder.add(body);disposeGroup(holder);}))ambience.away();
@@ -344,7 +401,7 @@ function bossMood(dt){
  animateSeam(parcel.userData.visual,elapsed,dt,game.bossStage.hold?Math.max(.15,b.rage):.12+.6*b.rage);
  const S=SHAPES[p.shape],top=p.lineup?.27:Math.max(...S.points.map(q=>q[1]))*p.size+(p.windows?.12:0);plank.root.position.y=parcelHome.y+Math.max(top,.24)+.15;
  const turning=p.heavy&&renderer.xr.isPresenting&&!game.puzzle&&heavy.count<2;
- plank.show(b.kind==='choir'?(game.puzzle?'SING IT BACK':b.facing?'IT IS FACING YOU':'FIND THE VOICE'):b.kind==='unsent'?(p.lineup?'ONE OF THEM IS BREATHING':b.stage===0?'IT IS ABOUT TO CHANGE':game.puzzle?'KEEP GOING':'FIND ITS HIDDEN MARK'):b.stage===0?(turning?'GRIP IT WITH BOTH HANDS':'SOMETHING IS STIRRING'):b.stage===1?(b.held?'HELD DOWN':renderer.xr.isPresenting?'HOLD IT DOWN!':'HOLD IT DOWN!  (H)'):'IT HATES THE LANTERN',b.rage,b.held);
+ plank.show(p.choice?'STAMP: SEND HER ON  ·  BELL: CALL HER HOME':b.kind==='choir'?(game.puzzle?'SING IT BACK':b.facing?'IT IS FACING YOU':'FIND THE VOICE'):b.kind==='unsent'?(p.lineup?'ONE OF THEM IS BREATHING':b.stage===0?'IT IS ABOUT TO CHANGE':game.puzzle?'KEEP GOING':'FIND ITS HIDDEN MARK'):b.stage===0?(turning?'GRIP IT WITH BOTH HANDS':'SOMETHING IS STIRRING'):b.stage===1?(b.held?'HELD DOWN':renderer.xr.isPresenting?'HOLD IT DOWN!':'HOLD IT DOWN!  (H)'):'IT HATES THE LANTERN',b.rage,b.held);
  if(game.paused)return;
  const moved=heavy.update();groan-=dt;if(moved>.004&&groan<=0){groan=.42;ambience.groan(moved*20);for(const c of controllers)if(heavy.holding(c))buzz(.16,60,c);}
  strain-=dt;const hold=game.bossStage.hold;if(strain<=0&&b.rest<=0&&b.kind!=='choir'&&(hold?!b.held:!game.puzzle)){strain=hold?1.5-.8*b.rage:7-4*b.rage;ambience.strain(b.rage);if(hold)buzz(.10+.35*b.rage,80);}
@@ -397,7 +454,7 @@ const counterStatus=new THREE.Mesh(new THREE.PlaneGeometry(1,.38),statusMaterial
 // Temporary parchment controls retain the existing treatment sequences until their redesign.
 const shopControls=new THREE.Group();shopControls.position.set(1.05,1.86,-.78);shopControls.rotation.x=-.12;room.add(shopControls);
 const contextPaper=box(shopControls,0,-.025,-.008,.91,.43,.018,'#b8a27e',true);
-const guideTexture=new THREE.TextureLoader().load('./assets/night-desk-guide.png');guideTexture.colorSpace=THREE.SRGBColorSpace;
+const guideTexture=new THREE.TextureLoader().load('./assets/night-desk-guide.jpg');guideTexture.colorSpace=THREE.SRGBColorSpace;
 // The physical shop window's lower-right pane, visible in both desktop and VR.
 const windowPoster=new THREE.Mesh(new THREE.PlaneGeometry(.682,1.023),new THREE.MeshBasicMaterial({map:guideTexture,color:'#c7c4bb'}));windowPoster.position.set(-1.841,1.7315,-3.59);room.add(windowPoster);
 for(const x of [-2.142,-1.54])box(room,x,2.213,-3.578,.075,.055,.003,'#ac9d74');
@@ -406,12 +463,14 @@ lookalikes.userData.run=windowPoster.userData.run;
 const buttonsGroup=new THREE.Group();actionBoard.add(buttonsGroup);let worldTargets=[], options=[];
 function buildButtons() {
   disposeGroup(buttonsGroup);worldTargets=[resetButton];shopControls.visible=false;
-  if(['summary','backroom'].includes(game.phase)){worldTargets.push(...backRoom.targets,...custodianBook.targets,...hourglass.targets,...gloveLine.targets);return;}
+  if(settingsBoard.open){worldTargets=[...settingsBoard.targets];return;}
+  if(letters.open&&backRoom.root.visible){worldTargets=[...letters.targets];return;}
+  if(['summary','backroom'].includes(game.phase)){worldTargets.push(...backRoom.targets,...custodianBook.targets,...hourglass.targets,...gloveLine.targets,settingsPlate,letters.envelope,dailyBoard);return;}
   const sanctuary=game.phase==='sanctuary';
   if(!sanctuary)worldTargets.push(...toolsOnCounter.targets.filter(t=>!game.puzzle&&game.phase==='shift'||['pause','close','recenter','sound'].includes(t.userData.toolKey)));
   if(game.puzzle?.type==='monster'&&!game.paused)worldTargets.push(...mimicGame.targets);
   if(game.puzzle?.type==='chibi'&&!game.paused)worldTargets.push(...echoGame.targets);if(game.parcel?.lineup&&!game.paused)worldTargets.unshift(...lineup.targets);
-  const vrOptions=game.puzzle?.type==='monster'&&!game.paused?[]:sanctuary?[...options]:game.phase==='lobby'||game.puzzle?[...options]:game.lesson?options.slice(-1):[];
+  const vrOptions=game.puzzle?.type==='monster'&&!game.paused?[]:sanctuary?[...options]:game.phase==='lobby'||game.paused||game.puzzle?[...options]:game.lesson?options.slice(-1):[];
   if(sanctuary)vrOptions.push({label:'Recenter view',run:recenter});
   (sanctuary?actionBoard:shopControls).add(buttonsGroup);shopControls.visible=!sanctuary&&vrOptions.length>0;
   const step=Math.min(.12,(sanctuary ? .86 : .36)/Math.max(1,vrOptions.length)), top=(sanctuary ? .18 : .15)-step/2;
@@ -423,7 +482,7 @@ function buildButtons() {
 }
 function writeStatus() {
   const c=statusCanvas.getContext('2d'),shift=game.phase==='shift',late=shift&&game.time<=30;c.fillStyle='#2a302d';c.fillRect(0,0,1024,384);c.fillStyle=late?'#ff9c86':'#d9c48e';c.font='bold 48px Georgia';
-  if(game.lesson)c.fillText('THE FIRST NIGHT',30,65);else if(shift){c.fillText(`${formatTime(game.time)}`,30,65);c.fillStyle='#d9c48e';c.fillText(`${game.wallet} COINS`,220,65,300);c.fillStyle=game.earned<0?'#ff9c86':'#a8e6ad';c.fillText(`${game.earned<0?'−':'+'}${Math.abs(game.earned)}`,540,65,170);c.fillStyle=game.streak>1?'#a8e6ad':'#7f8f86';c.fillText(game.streak>1?`STREAK ×${game.streak}`:game.endless?`${game.correct} DONE`:`SHIFT ${game.save.shift}`,690,65,310);}
+  if(game.lesson)c.fillText('THE FIRST NIGHT',30,65);else if(shift){c.fillText(`${formatTime(game.time)}`,30,65);c.fillStyle='#d9c48e';c.fillText(`${game.wallet} COINS`,220,65,300);c.fillStyle=game.earned<0?'#ff9c86':'#a8e6ad';c.fillText(`${game.earned<0?'−':'+'}${Math.abs(game.earned)}`,540,65,170);c.fillStyle=game.streak>1?'#a8e6ad':'#7f8f86';c.fillText(game.streak>1?`STREAK ×${game.streak}`:game.daily?`${game.score} PTS`:game.endless?`${game.correct} DONE`:`SHIFT ${game.save.shift}`,690,65,310);}
   else c.fillText(game.phase==='sanctuary'?'POCKET SANCTUARY':`SHIFT ${game.save.shift}  /  ${game.save.money} COINS`,30,65);
   c.fillStyle='#d3e5df';c.font='34px Arial';const words=(game.paused?'PAUSED. Touch the pause lever to resume.':game.message).split(' ');let line='',y=125;
   for(const word of words){if(c.measureText(line+word).width>950){c.fillText(line,30,y);y+=45;line='';}line+=word+' ';}c.fillText(line,30,y);
@@ -439,7 +498,7 @@ let needlePhase=0;
 function timing(){return .5+Math.sin(needlePhase)*.47;}
 function tone(ok=true) {ambience.feedback(ok);}
 
-function save() {for(const pet of game.save.pets){if(pet.awakeningSeen)rememberPet(pet,'awakening','The day you came home',game.save.shift);for(let level=2;level<=Math.min(5,Math.floor(pet.sigilFragments/5));level++)rememberPet(pet,'level-'+level,'Reached level '+level,game.save.shift);}try{localStorage.setItem(SAVE,JSON.stringify(game.save));storageNote='Saved on this device · progress saved between shifts';}catch{storageNote='Browser storage is blocked. Progress will last for this session only.';}}
+function save() {for(const pet of game.save.pets){if(pet.awakeningSeen)rememberPet(pet,'awakening','The day you came home',game.save.shift);for(let level=2;level<=Math.min(5,Math.floor(pet.sigilFragments/5));level++)rememberPet(pet,'level-'+level,'Reached level '+level,game.save.shift);}try{localStorage.setItem(SAVE,JSON.stringify(game.realSave||game.save));storageNote='Saved on this device · progress saved between shifts';}catch{storageNote='Browser storage is blocked. Progress will last for this session only.';}}
 function developerStatus(text){const node=$('developer-status');if(node)node.textContent=text;}
 function developerCancelActivity(){petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();mimicGame.sync(null);echoGame.sync(null);toolsOnCounter.cancel();careInvitation=null;}
 function developerRefresh(message){rebuildPets();save();developerStatus(message);sync(true);}
@@ -465,8 +524,10 @@ function developerAction(action){
  if(action==='pause'){if(game.phase==='shift'){game.paused=!game.paused;resetParcel();developerRefresh(game.paused?'Shift paused.':'Shift resumed.');}else developerStatus('Pause is only available during a shift.');return;}
  if(action==='time'){if(game.phase==='shift'){game.time=Math.min(game.shiftLength,game.time+60);developerRefresh('Added 60 seconds.');}else developerStatus('Start a shift first.');return;}
  if(action==='first-night'){if(game.phase==='shift')return developerStatus('End the shift first.');if(game.phase==='sanctuary')game.phase='backroom';game.startLesson();developerRefresh('The first night.');return;}
+ if(action==='daily'){if(game.phase==='shift')return developerStatus('End the shift first.');if(game.save.shift<5)game.save.shift=5;game.startDaily(today());developerRefresh('Challenge started.');return;}
+ if(action==='visitor'){if(game.phase!=='shift')return developerStatus('Start a shift first.');game.visited=true;game.visitorLeft=4.6;game.emit('visitor');return;}
  if(action==='endless'){if(game.phase==='shift')return developerStatus('End the shift first.');if(game.save.shift<6)game.save.shift=6;game.startEndless();developerRefresh('Endless night started.');return;}
- if(action.startsWith('boss-')){if(game.save.shift<5)game.save.shift=5;if(game.phase!=='shift')game.start();toolsOnCounter.cancel();game.startBoss(action.slice(5));developerRefresh(BOSSES[game.boss.kind].name+' is at the door.');return;}
+ if(action.startsWith('boss-')){if(action==='boss-last')game.save.ending='';if(game.save.shift<5)game.save.shift=5;if(game.phase!=='shift')game.start();toolsOnCounter.cancel();game.startBoss(action.slice(5));developerRefresh(BOSSES[game.boss.kind].name+' is at the door.');return;}
  if(action==='shift-1'||action==='shift-10'){game.save.shift=action==='shift-1'?1:10;developerRefresh('Shift set to '+game.save.shift+'.');return;}
  if(action==='select-pet'){developerSelectPet();return;}
  if(action==='unlock-pets'){game.save.mawhoundRewardUnlocked=true;developerRefresh('All pet models unlocked.');return;}
@@ -487,7 +548,7 @@ function installDeveloperMode(){const panel=$('developer-panel'),mark=document.q
 function invoke(fn){const previous=game.phase;fn();if(game.phase==='summary'&&previous==='shift')save();sync(true);}
 function start(){game.start();tone();}
 function closeShift(){if(!toolsOnCounter.busy)invoke(()=>game.close());}
-function togglePause(){if(game.phase==='shift'&&!toolsOnCounter.busy){game.paused=!game.paused;resetParcel();sync(true);}}
+function togglePause(){if(settingsBoard.open){closeSettings();return;}if(game.phase==='shift'&&!toolsOnCounter.busy){game.paused=!game.paused;resetParcel();sync(true);}}
 function test(type){const ok=game.test(type);if(ok){resetParcel();drag=null;ambience.clue();}}
 function act(i){
  const p=game.puzzle;if(toolsOnCounter.busy||(p?.type==='monster'&&!mimicGame.ready)||(p?.type==='chibi'&&!echoGame.listening))return;
@@ -495,6 +556,7 @@ function act(i){
  const value=timing(),z=game.latch,ok=game.act(i,value>=z.from&&value<=z.to,Math.abs(value-(z.from+z.to)/2)<(z.to-z.from)*.15);
  ambience.latch(ok);if(ok&&/^Perfect/.test(game.message))ambience.perfect();buzz(ok?.35:.6,ok?45:130);
 }
+function dressMeadow(kind){const e=outdoorSanctuary.setEvening(kind);ambience.setEvening(kind);scene.background.set(e.sky);scene.fog.color.copy(scene.background);hemi.color.set(e.hemi);hemi.groundColor.set(e.ground);hemi.intensity=e.light;sun.color.set(e.sun);sun.intensity=e.power;sun.position.set(...e.from);}
 function goBackRoom(){petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();game.backRoom();mawhoundTricks=false;ambience.page();}
 function sleepAndStart(){if(!['backroom','summary'].includes(game.phase))return;save();ambience.sleep();start();}
 function enterSanctuary(){careInvitation=null;sanctuaryView='home';game.sanctuary();rebuildPets();petSocial.requestGreeting();ambience.portal();}
@@ -502,9 +564,9 @@ function care(n){ambience.pet();game.care(0,n);mawhoundController?.react(n);save
 const holdOption=o=>game.boss?.state==='fight'&&game.bossStage.hold?[o('Hold it down',pushDown,'Or keep H pressed',true)]:[];
 function menu() {
   const o=(label,run,detail='',primary=false)=>({label,run,detail,primary});
-  if(game.phase==='lobby'&&!game.save.lesson)return [o('Begin your first night',replayLesson,'A note is waiting. Nothing can go wrong.',true),o('Skip it and open the shop',()=>{game.save.lesson='skipped';start();},'For those who have done this before.'),o('How to play',()=>showGuide())];
-  if(game.phase==='lobby')return [o(stored?'Continue · open shift':'Open the shop',start,'A five-minute shift at the midnight counter.',true),o('Go to back room',goBackRoom,game.petAwakened?`${game.pet.name} · level ${game.petLevel}`:`Restore the sigil · ${game.sigilPieces}/5`),o('How to play',()=>showGuide())];
-  if(['summary','backroom'].includes(game.phase))return [o('Touch portal bottle',enterSanctuary,'Visit your companion in the outdoor sanctuary.',true),o('Sleep in bed',sleepAndStart,nightFor(game.save.shift)?`Next: ${NIGHTS[nightFor(game.save.shift)].name.toLowerCase()}. ${NIGHTS[nightFor(game.save.shift)].note}${bossFor(game.save.shift)?' Something heavy comes last.':''}`:bossFor(game.save.shift)?'Next: something heavy comes last.':'Call it a night and begin the next shift.'),o(game.endlessOpen?'Endless night':'Endless night · from shift 6',endlessNight,game.endlessOpen?(game.save.endlessBest?`Your longest: ${game.save.endlessBest} parcels`:'No closing time. See how long you last.'):'Opens after your first boss night.'),o(`Turn the page · ${custodianBook.title}`,()=>custodianBook.turn(1),'The custodian’s book'),o(`Gloves · ${GLOVES[game.save.glove].name}`,()=>{const mine=Object.keys(GLOVES).filter(k=>gloveOwned(game.save,k));pickGlove(mine[(mine.indexOf(game.save.glove)+1)%mine.length]);},'Worn in VR. More hang above the bed.'),o('The first night, again',replayLesson,'The custodian’s note')];
+  if(game.phase==='lobby'&&!game.save.lesson)return [o('Begin your first night',replayLesson,'A note is waiting. Nothing can go wrong.',true),o('Skip it and open the shop',()=>{game.save.lesson='skipped';start();},'For those who have done this before.'),o('Settings',openSettings),o('How to play',()=>showGuide())];
+  if(game.phase==='lobby')return [o(stored?'Continue · open shift':'Open the shop',start,'A five-minute shift at the midnight counter.',true),o('Go to back room',goBackRoom,game.petAwakened?`${game.pet.name} · level ${game.petLevel}`:`Restore the sigil · ${game.sigilPieces}/5`),o('Settings',openSettings),o('How to play',()=>showGuide())];
+  if(['summary','backroom'].includes(game.phase))return [o('Touch portal bottle',enterSanctuary,'Visit your companion in the outdoor sanctuary.',true),o('Sleep in bed',sleepAndStart,nightFor(game.save.shift)?`Next: ${NIGHTS[nightFor(game.save.shift)].name.toLowerCase()}. ${NIGHTS[nightFor(game.save.shift)].note}${bossFor(game.save.shift)?' Something heavy comes last.':''}`:bossFor(game.save.shift)?'Next: something heavy comes last.':'Call it a night and begin the next shift.'),o(game.endlessOpen?'Endless night':'Endless night · from shift 6',endlessNight,game.endlessOpen?(game.save.endlessBest?`Your longest: ${game.save.endlessBest} parcels`:'No closing time. See how long you last.'):'Opens after your first boss night.'),o(game.dailyOpen?'Tonight’s challenge':'Tonight’s challenge · from shift 5',dailyNight,game.save.daily.day===today()?`Your best today: ${game.save.daily.best}`:'The same parcels for everyone, one score'),...(game.results?.daily&&game.phase==='summary'?[o('Copy my result',()=>{navigator.clipboard?.writeText(shareText(game.results)).then(()=>{game.message='Copied. Paste it anywhere.';sync(true);}).catch(()=>{});},'To share with friends')]:[]),o(`Turn the page · ${custodianBook.title}`,()=>custodianBook.turn(1),'The custodian’s book'),o(`Gloves · ${GLOVES[game.save.glove].name}`,()=>{const mine=Object.keys(GLOVES).filter(k=>gloveOwned(game.save,k));pickGlove(mine[(mine.indexOf(game.save.glove)+1)%mine.length]);},'Worn in VR. More hang above the bed.'),...(openLetters(game.save).length?[o(letters.unread(game.save)?'Read the new letter':'Read Mara’s letters',()=>letters.open?letters.hide():letters.show(game.save)&&ambience.letter(),`${openLetters(game.save).length} so far`,letters.unread(game.save)>0)]:[]),o('The first night, again',replayLesson,'The custodian’s note')];
   if(game.phase==='sanctuary') {
     const tab=(label,view)=>o(label,()=>{sanctuaryView=view;ambience.feedback(true);});
     if(sanctuaryView==='closed')return [tab('Open pet menu','home')];
@@ -514,7 +576,7 @@ function menu() {
       if(ready)rows.push(o('◌ Treats',()=>careSelect('food')),o('Brush',()=>careSelect('brush')),o('Rest',()=>careSelect('rest')),o('○ Fetch',()=>careSelect('ball')),o('Pet / scratch',()=>careSelect('pet')),o('Move pet',()=>careSelect('move')),...(game.pet.id==='otty'?[o('Swim',()=>careSelect('swim'))]:[]));
       else rows.push(tab('Restore the sigil','reward'));
     }else if(sanctuaryView==='reward'){
-      if(game.pet.id==='otty')for(const reward of OTTY_REWARDS){const unlocked=game.petLevel>=reward.level&&ready;rows.push(o((unlocked?'✦ ':'Level '+reward.level+' · ')+reward.title,()=>{if(!unlocked){game.message=reward.description+' Restore the sigil to reach level '+reward.level+'.';return;}petCorner.cancel();petHandling.cancel();petRewards.focus(reward.key);},unlocked?'Ready to enjoy':reward.description));}
+      for(const reward of REWARDS[game.pet.id]||[]){const unlocked=game.petLevel>=reward.level&&ready;rows.push(o((unlocked?'✦ ':'Level '+reward.level+' · ')+reward.title,()=>{if(!unlocked){game.message=reward.description+' Restore the sigil to reach level '+reward.level+'.';return;}petCorner.cancel();petHandling.cancel();petRewards.focus(reward.key);},unlocked?'Ready to enjoy':reward.description));}
     }else if(sanctuaryView==='pet'){
       rows.push(...game.availablePets.filter(p=>p.id!==game.pet.id).map(p=>o('Visit '+p.name,()=>selectCompanion(p.id))));if(ready)rows.push(tab('Tricks','tricks'));rows.push(o('Give a name',namePet),tab('Keepsake album','album'),...[]);if(mawhoundStatus==='error')rows.push(o('Retry model',()=>ensureMawhound()));
     }else if(sanctuaryView==='album'){
@@ -527,16 +589,17 @@ function menu() {
 const owned=SHOP_KEYS.filter(k=>game.save[k]).length;rows=[tab('‹ Back','home'),...[['Tools for the desk','shop-tools','tools'],['Decorations','shop-decor','decor'],['Big works','shop-works','works']].map(([label,view,group])=>{const left=SHOP_KEYS.filter(k=>CATALOGUE[k].group===group&&!game.save[k]).length;return {...tab(left?`${label} · ${left} to buy`:`${label} · complete`,view),detail:{tools:'They change how a shift plays.',decor:'Every three things the shop owns earn a star.',works:'Large, lasting improvements. They need stars.'}[group]};})];if(careNotice==='')game.message=`Your shop has ${game.stars} of 5 stars and ${owned} of ${SHOP_KEYS.length} improvements. Each star is a 1-coin tip on every clean parcel.`;
     }else if(sanctuaryView.startsWith('shop-')){
       rows=[tab('‹ Back','shop')];for(const k of SHOP_KEYS.filter(k=>CATALOGUE[k].group===sanctuaryView.slice(5)&&!game.save[k]).sort((a,b)=>PRICES[a]-PRICES[b]).slice(0,5)){const item=CATALOGUE[k],locked=game.stars<(item.stars||0);rows.push(o(locked?`${item.name} · needs ${item.stars} star${item.stars===1?'':'s'}`:`${item.name} · ${item.price} coins`,()=>{if(game.buy(k)){ambience.register();if(k==='garden')rebuildPets();save();}},item.note));}
-    }else{rows=[tab('Care','care'),tab('Your pet','pet'),tab('Grow the shop','shop'),tab('Next reward','reward'),o('Return through portal',goBackRoom)];if(careInvitation&&ready)rows.unshift(o(careInvitation==='rest'?'A quiet rest together':'Play a little',()=>{const kind=careInvitation;careInvitation=null;careSelect(kind==='rest'?'rest':'ball');sanctuaryView='care';},'An invitation, whenever you feel like it.'),o('Just visiting',()=>{careInvitation=null;game.message='Stay as long as you like. There is nothing you need to do.';}));}
+    }else{rows=[tab('Care','care'),tab('Your pet','pet'),tab('Grow the shop','shop'),tab('Next reward','reward'),o('Settings',openSettings),o('Return through portal',goBackRoom)];if(careInvitation&&ready)rows.unshift(o(careInvitation==='rest'?'A quiet rest together':'Play a little',()=>{const kind=careInvitation;careInvitation=null;careSelect(kind==='rest'?'rest':'ball');sanctuaryView='care';},'An invitation, whenever you feel like it.'),o('Just visiting',()=>{careInvitation=null;game.message='Stay as long as you like. There is nothing you need to do.';}));}
     rows.push(tab('Close menu','closed'));return rows;
   }
   if(game.lesson&&!game.paused){const skip=o(game.lesson.again?'Leave the first night':'Skip the first night',()=>{resetParcel();game.close();},'');if(!game.puzzle)return [...(game.parcel&&game.step.expect!=='turn'?[o('Stamp',()=>toolsOnCounter.activate('stamp')),o('Curse powder',()=>toolsOnCounter.activate('curse')),o('Monster bait',()=>toolsOnCounter.activate('monster')),o('Demon ward',()=>toolsOnCounter.activate('demon')),o('Sigil bell',()=>toolsOnCounter.activate('chibi'))]:[]),skip];}
-  if(game.paused)return [o('Resume shift',togglePause,'The clock is stopped.',true)];
+  if(game.paused)return [o('Resume shift',togglePause,'The clock is stopped.',true),o('Settings',openSettings)];
   if(!game.parcel)return [];
   if(game.puzzle?.type==='demon')return [...holdOption(o),o('Restart spell',()=>wardGame.cancel(),'Hold mouse button or VR trigger and trace from the gold light.')];
   if(game.puzzle?.type==='curse')return [...holdOption(o),o('Clear powder mix',()=>{if(!powderGame.busy&&!powderGame.owner)game.resetPowder();},'Hold a colored powder and release it over the parcel.')];
   if(game.puzzle){const type=game.puzzle.type;const labels=type==='chibi'?NOTES.map(n=>n.name+' note'):type==='monster'?['Close latch']:['Seal I','Seal II','Seal III'];return labels.map((l,i)=>o(l,()=>act(i),'',i===0));}
   if(game.parcel.lineup)return [...['The left one','The middle one','The right one'].map((l,i)=>o(l,()=>game.pick(i),i?'':'Two are only parcels',false)),...(game.helperMax?[o(`${game.skill.title}: ${game.pet.name}`,()=>toolsOnCounter.activate('helper'),`${game.helperLeft} left.`)]:[])];
+  if(game.parcel.choice)return [o('Stamp it',()=>toolsOnCounter.activate('stamp'),'Mara goes on to where she should have been sent.',true),o('Ring the bell',()=>toolsOnCounter.activate('chibi'),'Mara comes home.')];
   return [...holdOption(o),...(game.parcel.boss?[]:[o('Approve & ship',()=>toolsOnCounter.activate('stamp'),'No real mark',true)]),o('Curse powder',()=>toolsOnCounter.activate('curse'),'One unbroken spiral'),o('Monster bait',()=>toolsOnCounter.activate('monster'),'Exactly three tears'),o('Demon ward',()=>toolsOnCounter.activate('demon'),'An eye with a pupil'),o('Sigil bell',()=>toolsOnCounter.activate('chibi'),'A paw with four toes'),...(game.hasLantern?[o('UV lantern',()=>toolsOnCounter.activate('lantern'),'Aim with the mouse · L')]:[]),...(game.helperMax?[o(`${game.skill.title}: ${game.pet.name}`,()=>toolsOnCounter.activate('helper'),`${game.skill.note} ${game.helperLeft} left.`)]:[]),...(game.save.tea&&!game.teaUsed&&!game.boss?[o('Tea kettle',()=>toolsOnCounter.activate('tea'),'The clock waits 20 seconds')]:[])];
 }
 function sync(force=false) {
@@ -552,17 +615,17 @@ function sync(force=false) {
     petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();
     ambience.setMode(mode);toolsOnCounter.cancel();deskFeedback.clear();mouseTool=null;sceneMode=mode;sanctuaryMode=isSanctuary;room.visible=mode==='shop';petRoom.visible=isSanctuary;backRoom.root.visible=isBackRoom;vrUI.visible=!isBackRoom;
     scene.background.set(isSanctuary?'#80afd3':isBackRoom?'#0b1013':'#0d1a27');scene.fog.color.copy(scene.background);scene.fog.near=isSanctuary?25:7;scene.fog.far=isSanctuary?85:20;
-    hemi.color.set(isSanctuary?'#e3efff':isBackRoom?'#7189a6':'#737ba6');hemi.groundColor.set(isSanctuary?'#647c49':isBackRoom?'#0a101b':'#100d23');hemi.intensity=isSanctuary?2.4:isBackRoom ? .55 : .65;
-    sun.intensity=isSanctuary?2.4:isBackRoom ? .3 : .55;deskLight.intensity=mode==='shop'?LAMP:0;if(isSanctuary)rebuildPets();
+    hemi.color.set(isSanctuary?'#e3efff':isBackRoom?'#b59a8c':'#737ba6');hemi.groundColor.set(isSanctuary?'#647c49':isBackRoom?'#0a101b':'#100d23');hemi.intensity=isSanctuary?2.4:isBackRoom ? 1.0 : .65;
+    sun.intensity=isBackRoom ? .3 : .55;sun.color.set('#c8d7ed');sun.position.set(-3,4,-2);if(isSanctuary)dressMeadow(eveningFor(game.save.shift));deskLight.intensity=mode==='shop'?LAMP:0;if(isSanctuary)rebuildPets();
   }
   document.body.classList.toggle('playing',game.phase!=='lobby');document.body.classList.toggle('sanctuary',isSanctuary);document.body.classList.toggle('pet-menu-closed',isSanctuary&&sanctuaryView==='closed');petCard.update(game.pet,isSanctuary?sanctuaryView:'closed',game.save.shift,albumIndex);petNaming.setVisible(isSanctuary&&sanctuaryView==='rename');actionBoard.visible=isSanctuary&&sanctuaryView!=='closed';
   $('phase').textContent=isSanctuary?'THE POCKET SANCTUARY':isBackRoom?'THE BACK ROOM':'THE NIGHT SHIFT';
-  $('shift').textContent=game.endless&&game.phase==='shift'?'∞':String(game.save.shift-(game.phase==='summary'&&!game.results?.endless?1:0)).padStart(2,'0');$('timer').textContent=game.phase==='shift'&&!game.lesson?formatTime(game.time):'—';$('timer').classList.toggle('late',game.phase==='shift'&&game.time<=30);$('money').textContent=game.wallet;$('streak').textContent=game.phase==='shift'?(game.streak>1?'×'+game.streak:'—'):game.save.bestStreak>1?'×'+game.save.bestStreak:'—';
+  $('shift').textContent=game.daily?'★':game.endless&&game.phase==='shift'?'∞':String(game.save.shift-(game.phase==='summary'&&!game.results?.endless&&!game.results?.daily?1:0)).padStart(2,'0');$('timer').textContent=game.phase==='shift'&&!game.lesson?formatTime(game.time):'—';$('timer').classList.toggle('late',game.phase==='shift'&&game.time<=30);$('money').textContent=game.wallet;$('streak').textContent=game.phase==='shift'?(game.streak>1?'×'+game.streak:'—'):game.save.bestStreak>1?'×'+game.save.bestStreak:'—';
   $('message').textContent=game.paused?'The clock is stopped. Take your time.':game.lesson&&game.note.say?`${game.message===game.note.say||game.puzzle?game.note.say:game.message} ${renderer.xr.isPresenting?game.note.vr:game.note.pc}`:game.message;
-  $('title').textContent=game.phase==='lobby'?'Welcome, custodian.':isBackRoom?(game.phase==='summary'&&game.results?game.results.title+'.':'The night is yours.'):isSanctuary?(game.petAwakened&&game.pet.awakeningSeen?`${game.pet.name} · Level ${game.petLevel}`:`${game.pet.name} sigil · ${game.sigilPieces}/5`):game.paused?'A moment of quiet.':game.puzzle?({curse:'Unwind the curse.',monster:'Steady your hands.',demon:'Reverse the ward.',chibi:'A fragment is calling.'}[game.puzzle.type]):game.lesson?'The first night.':game.parcel?.boss?`${BOSSES[game.boss.kind].name} · ${game.parcel.bossStage+1} of 3`:game.parcel?`${SHAPES[game.parcel.shape].name} #${game.parcel.id}`:game.boss?(game.boss.state==='coming'?'Nobody is at the door.':game.bossResult==='won'?'Quiet, at last.':'It got away.'):'Customer arriving…';
+  $('title').textContent=game.phase==='lobby'?'Welcome, custodian.':isBackRoom?(game.phase==='summary'&&game.results?game.results.title+'.':'The night is yours.'):isSanctuary?(game.petAwakened&&game.pet.awakeningSeen?`${game.pet.name} · Level ${game.petLevel}`:`${game.pet.name} sigil · ${game.sigilPieces}/5`):game.paused?'A moment of quiet.':game.puzzle?({curse:'Unwind the curse.',monster:'Steady your hands.',demon:'Reverse the ward.',chibi:'A fragment is calling.'}[game.puzzle.type]):game.lesson?'The first night.':game.parcel?.choice?'The last box.':game.parcel?.boss?`${BOSSES[game.boss.kind].name} · ${game.parcel.bossStage+1} of 3`:game.parcel?`${SHAPES[game.parcel.shape].name} #${game.parcel.id}`:game.boss?(game.boss.state==='coming'?'Nobody is at the door.':game.bossResult==='won'?'Quiet, at last.':'It got away.'):'Customer arriving…';
   $('hint').textContent=isSanctuary?(!game.petAwakened?'Five fragments restore the sigil. Paw opportunities follow a 2 / 2 / 1 shift rhythm.':!game.pet.awakeningSeen&&mawhoundStatus==='ready'?'The sigil is becoming '+game.pet.name+'…':mawhoundStatus==='loading'?'Loading '+game.pet.name+'…':mawhoundStatus==='error'?game.pet.name+' could not load. Use Retry companion model.':`Grip to lift pets or care props. Trigger strokes your pet. Mouse: choose Pet / scratch or Move pet, then hold-drag. ${game.pet.name} is ${petSocial.label||mawhoundController?.behaviorLabel||'watching you'}. Sigil: ${game.sigilPieces}/5 toward the next level.`):isBackRoom?'Touch the purple bottle to visit the sanctuary. Touch the bed to sleep and begin your next shift.':game.puzzle?.type==='demon'?'Parcel locked · hold mouse / VR trigger to trace the spell':game.puzzle?.type==='monster'?'Parcel transformed · click the latch below its mouth while the needle is green':game.puzzle?.type==='curse'?'Parcel locked · hold a powder with mouse/grip · release over the parcel to pour':'Drag the parcel to turn it, scroll to zoom. A wrong tool snuffs a candle; at zero it bursts.';
   $('save-status').textContent=storageNote||'Saves between shifts · stored on this device';
-  const key=JSON.stringify([game.boss?.state,game.lesson?.step,game.save.lesson,game.save.glove,game.save.gloves.length,careInvitation,albumIndex,game.pet.name,sanctuaryView,game.pet.careMask,game.pet.careVisits,game.pet.careKnown,game.pet.id,game.phase,game.paused,game.parcel?.id,game.puzzle?.type,game.puzzle?.step,mawhoundStatus,mawhoundTricks,game.sigilPieces,game.petLevel,game.pet.awakeningSeen,SHOP_KEYS.map(k=>+game.save[k]).join(''),game.save.money,game.teaUsed,game.helperLeft,game.goalDone,game.correct,game.parcel?.patience,game.streak]);
+  const key=JSON.stringify([settingsBoard.open,letters.open,game.save.daily?.best,game.save.letters,game.save.ending,game.boss?.state,game.lesson?.step,game.save.lesson,game.save.glove,game.save.gloves.length,careInvitation,albumIndex,game.pet.name,sanctuaryView,game.pet.careMask,game.pet.careVisits,game.pet.careKnown,game.pet.id,game.phase,game.paused,game.parcel?.id,game.puzzle?.type,game.puzzle?.step,mawhoundStatus,mawhoundTricks,game.sigilPieces,game.petLevel,game.pet.awakeningSeen,SHOP_KEYS.map(k=>+game.save[k]).join(''),game.save.money,game.teaUsed,game.helperLeft,game.goalDone,game.correct,game.parcel?.patience,game.streak]);
   if(force||key!==lastUI){lastUI=key;options=menu();$('actions').replaceChildren();
     for(const item of options){const b=document.createElement('button');if(item.primary)b.className='primary';b.textContent=item.label;if(item.detail){const small=document.createElement('small');small.textContent=item.detail;b.appendChild(small);}b.onclick=()=>invoke(item.run);$('actions').appendChild(b);}
     $('utilities').replaceChildren();
@@ -572,7 +635,7 @@ function sync(force=false) {
     if(game.phase==='shift'&&game.parcel&&!game.puzzle){const p=document.createElement('div');p.className='calm';p.title=TRAITS[game.parcel.trait]?.hint||'';p.setAttribute('aria-label',`Calm ${game.parcel.patience} of ${game.maxPatience}`);p.textContent='CALM  '+'●'.repeat(game.parcel.patience)+'○'.repeat(game.maxPatience-game.parcel.patience);if(game.parcel.patience===1)p.classList.add('last');$('puzzle-progress').appendChild(p);}
     if(game.phase==='shift'&&TRAITS[game.parcel?.trait]){const p=document.createElement('div');p.className='trait '+game.parcel.trait;p.textContent=TRAITS[game.parcel.trait].label+': '+TRAITS[game.parcel.trait].hint;$('puzzle-progress').appendChild(p);}
     if(game.phase==='shift'&&game.goal&&!game.puzzle){const p=document.createElement('div');p.className='goal';p.textContent=game.goalDone?'✓ Goal done: '+game.goal.text:`Goal: ${game.goal.text} · ${game.goalProgress}/${game.goal.need}`;$('puzzle-progress').appendChild(p);}
-    if(game.phase==='summary'&&game.results){const r=game.results,table=document.createElement('dl');table.className='ledger';for(const [k,v] of r.endless?[['Parcels',r.correct],['Your longest',`${r.best}${r.record?' · record!':''}`],['Lost',r.wrong],['Best streak',`×${r.bestStreak}`],['Tonight',`+${r.earned} coins`]]:[['Handled',r.correct],['Clean',r.clean],['Lost',r.bursts?`${r.wrong} (${r.bursts} burst)`:r.wrong],['Best streak',`×${r.bestStreak}${r.record?' · record!':''}`],['Streak bonus',`+${r.bonus}`],...(r.goal?[['Goal',r.goalDone?'done · +15':'not tonight']]:[]),...(r.boss?[[r.bossName.replace('The ',''),r.boss==='won'?'beaten':'escaped']]:[]),['Tonight',`${r.earned<0?'−':'+'}${Math.abs(r.earned)} coins`]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;table.append(dt,dd);}$('puzzle-progress').appendChild(table);}
+    if(game.phase==='summary'&&game.results){const r=game.results,table=document.createElement('dl');table.className='ledger';for(const [k,v] of r.daily?[['Points',`${r.score}${r.record?' · best ever!':''}`],['Best today',r.best],['Parcels',r.correct],['Lost',r.wrong],['Best streak',`×${r.bestStreak}`]]:r.endless?[['Parcels',r.correct],['Your longest',`${r.best}${r.record?' · record!':''}`],['Lost',r.wrong],['Best streak',`×${r.bestStreak}`],['Tonight',`+${r.earned} coins`]]:[['Handled',r.correct],['Clean',r.clean],['Lost',r.bursts?`${r.wrong} (${r.bursts} burst)`:r.wrong],['Best streak',`×${r.bestStreak}${r.record?' · record!':''}`],['Streak bonus',`+${r.bonus}`],...(r.goal?[['Goal',r.goalDone?'done · +15':'not tonight']]:[]),...(r.boss?[[r.bossName.replace('The ',''),r.boss==='won'?'beaten':'escaped']]:[]),['Tonight',`${r.earned<0?'−':'+'}${Math.abs(r.earned)} coins`]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;table.append(dt,dd);}$('puzzle-progress').appendChild(table);}
     {const p=document.createElement('div');p.textContent=`${game.pet.name} sigil: ${game.sigilPieces} / 5 · ${game.petAwakened?'restore to gain a level':'restore to awaken'}${game.phase==='shift'?' · saves at shift end':''}`;$('puzzle-progress').appendChild(p);}
     buildButtons();
   }
@@ -581,7 +644,7 @@ function sync(force=false) {
 // Mouse/touch inspection and pointing.
 const ray=new THREE.Raycaster(), pointer=new THREE.Vector2();let drag=null;
 function pointerRay(e){const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);}
-renderer.domElement.addEventListener('pointerdown',e=>{if(renderer.xr.isPresenting)return;pointerRay(e);if(petRewards.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(petCorner.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(petCorner.mode!=='pet'&&petHandling.grab('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(wardGame.active&&!game.paused&&wardGame.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(powderGame.active&&!game.paused&&powderGame.grab('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}const hit=ray.intersectObjects(worldTargets)[0];if(hit){invoke(hit.object.userData.run);return;}
+renderer.domElement.addEventListener('pointerdown',e=>{if(renderer.xr.isPresenting)return;pointerRay(e);if(settingsBoard.open){const hit=ray.intersectObjects(worldTargets)[0];if(hit)invoke(hit.object.userData.run);return;}if(petRewards.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(petCorner.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(petCorner.mode!=='pet'&&petHandling.grab('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(wardGame.active&&!game.paused&&wardGame.begin('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}if(powderGame.active&&!game.paused&&powderGame.grab('mouse',ray)){renderer.domElement.setPointerCapture(e.pointerId);drag=null;return;}const hit=ray.intersectObjects(worldTargets)[0];if(hit){invoke(hit.object.userData.run);return;}
   if(game.phase==='shift'&&!game.paused&&!game.puzzle&&!toolsOnCounter.busy){ambience.rustle();drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);}
 });
 renderer.domElement.addEventListener('pointerleave',()=>{mouseTool=null;});
@@ -602,7 +665,7 @@ $('sound').onclick=cycleSound;
 // Two controller rays, either-hand grip pickup, tracking-loss recovery.
 const tempMat=new THREE.Matrix4(), direction=new THREE.Vector3(), pos=new THREE.Vector3();const controllers=[];
 function controllerRay(c){c.updateWorldMatrix(true,false);tempMat.extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tempMat);}
-function pulse(controller){try{controller.userData.source?.gamepad?.hapticActuators?.[0]?.pulse(.25,60);}catch{}}
+function pulse(controller){if(settings.buzz)try{controller.userData.source?.gamepad?.hapticActuators?.[0]?.pulse(.125*settings.buzz,60);}catch{}}
 // During a boss treatment one hand can lean on the box while the other works.
 function palmDown(c,grip){if(game.phase!=='shift'||game.boss?.state!=='fight'||!game.bossStage.hold||!game.puzzle||game.paused||powderGame.owner===c)return false;grip.getWorldPosition(pos);if(pressDistance(pos)>.14){const hit=ray.intersectObject(parcel,true)[0],tin=powderGame.active&&ray.intersectObjects(powderGame.targets,false)[0];if(!hit||tin&&tin.distance<hit.distance)return false;}palms.add(c);return true;}
 // Gloves follow the fingers on the controller. The fingertip is what touches things.
@@ -613,9 +676,9 @@ for(let i=0;i<2;i++){
   c.userData.fingers=[];c.userData.tip=new THREE.Vector3();
   c.addEventListener('connected',e=>{c.userData.source=e.data;const left=e.data.handedness==='left'||e.data.handedness!=='right'&&i===0;if(c.userData.glove?.left!==left){c.userData.glove?.root.removeFromParent();c.userData.glove=createGlove(left,game.save.glove);grip.add(c.userData.glove.root);}});
   c.addEventListener('disconnected',()=>{palms.delete(c);heavy.release(c);if(petRewards.owner===c){petSocial.cancel();petRewards.cancel();}if(petCorner.owner===c)petCorner.cancel();petHandling.release(c);if(wardGame.owner===c)wardGame.cancel();toolsOnCounter.release(c);if(powderGame.owner===c)powderGame.cancel();if(heldBy===c)resetParcel();c.userData.source=null;});
-  c.addEventListener('selectstart',()=>{pointerSource=c;controllerRay(c);if(petCorner.begin(c,ray,null,true)){pulse(c);return;}if(wardGame.active&&!game.paused&&wardGame.begin(c,ray)){pulse(c);return;}const hit=ray.intersectObjects(worldTargets)[0];if(hit){invoke(hit.object.userData.run);pulse(c);}});
+  c.addEventListener('selectstart',()=>{pointerSource=c;controllerRay(c);if(!settingsBoard.open&&petCorner.begin(c,ray,null,true)){pulse(c);return;}if(!settingsBoard.open&&wardGame.active&&!game.paused&&wardGame.begin(c,ray)){pulse(c);return;}const hit=ray.intersectObjects(worldTargets)[0];if(hit){invoke(hit.object.userData.run);pulse(c);}});
   c.addEventListener('selectend',()=>{petCorner.release(c);controllerRay(c);wardGame.move(c,ray);wardGame.end(c);});
-  c.addEventListener('squeezestart',()=>{controllerRay(c);if(petRewards.begin(c,ray,grip)){pulse(c);return;}if(petCorner.begin(c,ray,grip)){pulse(c);return;}if(petHandling.grab(c,ray,grip)){pulse(c);return;}if(palmDown(c,grip)){buzz(.5,90,c);return;}if(powderGame.active&&!game.paused){controllerRay(c);grip.getWorldPosition(pos);if(powderGame.grab(c,ray,pos))pulse(c);return;}if(room.visible&&note.root.visible){grip.getWorldPosition(pos);if(note.near(pos)||note.waiting&&ray.intersectObjects(note.targets)[0]){note.grab(grip);pulse(c);return;}}if(!room.visible||game.puzzle&&game.boss&&game.puzzle.type!=='monster')return;grip.getWorldPosition(pos);if(game.puzzle?.type==='monster'&&!game.paused){if(mimicGame.ready&&(pos.distanceTo(mimicGame.root.position)<.46||ray.intersectObjects(mimicGame.targets)[0])){invoke(()=>act(0));pulse(c);}return;}const canHold=game.phase==='shift'&&!game.paused&&!game.puzzle&&!toolsOnCounter.busy&&parcel.visible&&heldBy!==c,aimed=canHold?ray.intersectObject(parcel,true)[0]:null;
+  c.addEventListener('squeezestart',()=>{controllerRay(c);if(settingsBoard.open){const hit=ray.intersectObjects(worldTargets)[0];if(hit){invoke(hit.object.userData.run);pulse(c);}return;}if(petRewards.begin(c,ray,grip)){pulse(c);return;}if(petCorner.begin(c,ray,grip)){pulse(c);return;}if(petHandling.grab(c,ray,grip)){pulse(c);return;}if(palmDown(c,grip)){buzz(.5,90,c);return;}if(powderGame.active&&!game.paused){controllerRay(c);grip.getWorldPosition(pos);if(powderGame.grab(c,ray,pos))pulse(c);return;}if(room.visible&&note.root.visible){grip.getWorldPosition(pos);if(note.near(pos)||note.waiting&&ray.intersectObjects(note.targets)[0]){note.grab(grip);pulse(c);return;}}if(!room.visible||game.puzzle&&game.boss&&game.puzzle.type!=='monster')return;grip.getWorldPosition(pos);if(game.puzzle?.type==='monster'&&!game.paused){if(mimicGame.ready&&(pos.distanceTo(mimicGame.root.position)<.46||ray.intersectObjects(mimicGame.targets)[0])){invoke(()=>act(0));pulse(c);}return;}const canHold=game.phase==='shift'&&!game.paused&&!game.puzzle&&!toolsOnCounter.busy&&parcel.visible&&heldBy!==c,aimed=canHold?ray.intersectObject(parcel,true)[0]:null;
    // Whatever is nearer along the ray wins, so a parcel in front of a tool is never skipped.
    let took=false;invoke(()=>{took=toolsOnCounter.grab(c,ray,pos,grip,aimed?.distance);});if(took){pulse(c);if(toolsOnCounter.holding(c))ambience.grip();return;}
    if(canHold&&(aimed||pressDistance(pos)<.16)){if(game.parcel.heavy){heavy.grab(c,grip);ambience.groan(1);pulse(c);return;}ambience.rustle();heldBy=c;grip.attach(parcel);parcel.position.set(0,.04,-.17);pulse(c);}});
@@ -623,16 +686,22 @@ for(let i=0;i<2;i++){
 }
 // Close enough to reach the parcel, the tools and the bottle without walking.
 const STAND=.45;
-function recenter(){if(toolsOnCounter.busy)return;petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();if(!renderer.xr.isPresenting){game.message='Recenter is available while wearing a VR headset.';return;}const head=camera;head.getWorldPosition(pos);head.getWorldDirection(direction);rig.worldToLocal(pos);const yaw=Math.atan2(-direction.x,-direction.z);rig.rotation.y-=yaw;pos.applyQuaternion(rig.quaternion);rig.position.set(-pos.x,1.65-pos.y,STAND-pos.z);rig.updateMatrixWorld(true);resetParcel();}
+function recenter(){if(toolsOnCounter.busy)return;petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();if(!renderer.xr.isPresenting){game.message='Recenter is available while wearing a VR headset.';return;}const head=camera;head.getWorldPosition(pos);head.getWorldDirection(direction);rig.worldToLocal(pos);const yaw=Math.atan2(-direction.x,-direction.z);rig.rotation.y-=yaw;pos.applyQuaternion(rig.quaternion);rig.position.set(-pos.x,1.65+settings.height*.05-pos.y,STAND-pos.z);rig.updateMatrixWorld(true);resetParcel();}
 const vr=$('vr');
 async function checkVR(){if(!isSecureContext){vr.textContent='VR needs HTTPS';return;}if(!navigator.xr){vr.textContent='VR needs a headset';return;}try{const supported=await navigator.xr.isSessionSupported('immersive-vr');vr.disabled=!supported;vr.textContent=supported?'Enter VR':'VR not available';}catch{vr.textContent='VR unavailable';}}
-vr.onclick=async()=>{try{const current=renderer.xr.getSession();if(current){await current.end();return;}if(!sound&&soundWanted()!=='off')setSound(soundWanted(),false);const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});await renderer.xr.setSession(session);vr.textContent='Exit VR';rig.position.set(0,0,STAND);rig.rotation.set(0,0,0);session.addEventListener('visibilitychange',()=>{ambience.mute(session.visibilityState!=='visible'||document.hidden);if(session.visibilityState!=='visible'&&game.phase==='shift'){game.paused=true;resetParcel();sync(true);}});}catch(e){$('error').hidden=false;$('error').textContent='Could not enter VR: '+e.message;}};
+// Keep the headset smooth: ask for a rate the shop can hold, and if it still stutters, soften the picture for next time.
+let pace=null;
+function steadySpeed(session){pace={session,frames:0,start:0,slow:0,wait:8000};try{const rates=[...(session.supportedFrameRates||[])].filter(r=>r<=(settings.picture<1?90:72));if(rates.length)session.updateTargetFrameRate?.(Math.max(...rates))?.catch?.(()=>{});}catch{}}
+function keepPace(ms){if(!pace||!renderer.xr.isPresenting)return;if(pace.session.visibilityState&&pace.session.visibilityState!=='visible'){pace.start=0;return;}if(!pace.start){pace.start=ms+pace.wait;pace.frames=0;pace.wait=0;return;}if(ms<pace.start)return;pace.frames++;const span=ms-pace.start;if(span<5000)return;const rate=pace.frames/span*1000,aim=pace.session.frameRate||72;pace.slow=rate<aim*.8?pace.slow+1:0;pace.start=ms;pace.frames=0;
+ if(pace.slow>=3){pace=null;if(settings.picture>.8){settings.picture=settings.picture>1?1:.8;keepSettings(settings);if(game.phase!=='shift')game.message='The picture will be a little softer next time you enter VR, to keep it smooth. You can change this in Settings.';}}}
+vr.onclick=async()=>{try{const current=renderer.xr.getSession();if(current){await current.end();return;}if(!sound&&soundWanted()!=='off')setSound(soundWanted(),false);const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});await renderer.xr.setSession(session);vr.textContent='Exit VR';rig.position.set(0,settings.height*.05,STAND);rig.rotation.set(0,0,0);steadySpeed(session);session.addEventListener('visibilitychange',()=>{ambience.mute(session.visibilityState!=='visible'||document.hidden);if(session.visibilityState!=='visible'&&game.phase==='shift'){game.paused=true;resetParcel();sync(true);}});}catch(e){$('error').hidden=false;$('error').textContent='Could not enter VR: '+e.message;}};
 renderer.xr.addEventListener('sessionend',()=>{ambience.mute(document.hidden);petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();powderGame.cancel();wardGame.cancel();rig.position.set(0,0,0);rig.rotation.set(0,0,0);camera.position.set(0,2.05,3.1);camera.lookAt(0,1.35,-1.5);resetParcel();if(game.phase==='shift')game.paused=true;vr.textContent='Enter VR';sync(true);resize();});
 window.addEventListener('blur',()=>{petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();});
 document.addEventListener('visibilitychange',()=>{ambience.mute(document.hidden);if(document.hidden){petSocial.cancel();petRewards.cancel();petCorner.cancel();petHandling.cancel();}if(document.hidden&&game.phase==='shift'){game.paused=true;resetParcel();sync(true);}});
 // Everything below never moves, so it is combined once. This is most of the headset's work saved.
-const mergedCounts=[mergeStatic(room,{skip:[doorHinge,...Object.values(figures).map(f=>f.root),waitingParcels,shopStatus,shopControls,toolsOnCounter.root,deskFeedback.root,weather.root,plank.root]}),mergeStatic(doorHinge),mergeStatic(shopStatus),mergeStatic(backRoom.root,{skip:[...backRoom.targets,...backRoom.moving,ledger.root,custodianBook.root,hourglass.root,gloveLine.root]}),mergeStatic(ledger.root)];
-for(const f of Object.values(figures))mergeJoints(f.root,{glow:.035});
+const mara=figures.custodian;delete figures.custodian;backRoom.root.add(mara.root);mara.root.position.set(.02,0,-2.35);mara.root.rotation.y=0;let backRoomAge=0;
+const mergedCounts=[mergeStatic(room,{skip:[doorHinge,...Object.values(figures).map(f=>f.root),waitingParcels,shopStatus,shopControls,toolsOnCounter.root,deskFeedback.root,weather.root,plank.root,titleSign,speech.root]}),mergeStatic(doorHinge,{skip:[visitor.root]}),mergeStatic(shopStatus),mergeStatic(backRoom.root,{skip:[...backRoom.targets,...backRoom.moving,mara.root,ledger.root,custodianBook.root,hourglass.root,gloveLine.root,settingsPlate,letters.root,letters.sheet,postcard,dailyBoard]}),mergeStatic(ledger.root)];
+for(const f of [...Object.values(figures),mara])mergeJoints(f.root,{glow:.035});
 function resize(){const r=$('world').getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height);}
 window.addEventListener('resize',resize);resize();checkVR();sync(true);installDeveloperMode();
 // Ears follow the headset; parcels rustle as fast as they are turned; music follows the danger.
@@ -648,17 +717,17 @@ const fairy=new THREE.Group();room.add(fairy);
 {const colors=['#ffcf8a','#ffb38a','#f6e3a8','#d8b6ff'],wire=[];for(let i=0;i<=40;i++){const f=i/40;wire.push(new THREE.Vector3(1.30+f*1.9,2.78-.16*Math.abs(Math.sin(f*Math.PI*3)),-3.02+f*.55));}
  const cord=new THREE.Line(new THREE.BufferGeometry().setFromPoints(wire),new THREE.LineBasicMaterial({color:'#1f2a2a'}));cord.raycast=()=>{};fairy.add(cord);
  const bulbs=new THREE.InstancedMesh(new THREE.SphereGeometry(.026,8,6),new THREE.MeshBasicMaterial(),20),m=new THREE.Matrix4();bulbs.raycast=()=>{};for(let i=0;i<20;i++){m.makeTranslation(...wire[i*2+1].clone().add(new THREE.Vector3(0,-.035,0)).toArray());bulbs.setMatrixAt(i,m);bulbs.setColorAt(i,new THREE.Color(colors[i%4]));}fairy.add(bulbs);fairy.userData.bulbs=bulbs;}
-const growth=createShopGrowth();room.add(growth.root);
+const growth=createShopGrowth();room.add(growth.root);applySettings();
 let hadPower=1,howl=12;const moonTint=new THREE.Color('#8fa6e8'),plainTint=new THREE.Color('#737ba6');
 function nightMood(dt){
  if(!room.visible)return;fairy.visible=game.save.lights&&game.power>0;growth.show(game.save,game.stars);growth.update(elapsed,0,game.power);ambience.gramophone(game.save.gramophone);
- if(game.power!==hadPower){hadPower=game.power;if(game.phase==='shift'){if(!game.lesson&&(!game.boss||game.boss.state==='fight'))ambience.blackout(!hadPower);if(!game.boss&&!game.lesson)game.message=hadPower?'The lights are back.':'The power is out! '+(game.hasLantern?'The lantern still works.':'Your eyes will adjust.');lastUI='';}}
+ if(game.power!==hadPower){hadPower=game.power;if(game.phase==='shift'){if(!game.lesson&&!game.visitorLeft&&(!game.boss||game.boss.state==='fight'))ambience.blackout(!hadPower);if(!game.boss&&!game.lesson&&!game.visited)game.message=hadPower?'The lights are back.':'The power is out! '+(game.hasLantern?'The lantern still works.':'Your eyes will adjust.');lastUI='';}}
  const moon=game.phase==='shift'&&game.night==='moon',dark=game.power?1:.62,step=Math.min(1,dt*1.5);hemi.intensity+=(.65*dark*(moon?1.25:1)-hemi.intensity)*step;hemi.color.lerp(moon?moonTint:plainTint,step);
  if(moon&&!game.paused){howl-=dt;if(howl<=0){howl=28+Math.random()*30;ambience.howl();}}
 }
 let previous=0,uiClock=0,warmed=false,rung=false;
 renderer.setAnimationLoop(ms=>{
-  const dt=previous?Math.min((ms-previous)/1000,1):0;previous=ms;
+  const dt=previous?Math.min((ms-previous)/1000,1):0;previous=ms;keepPace(ms);
   if(!game.paused)elapsed+=dt;
   if(resetUntil&&performance.now()>resetUntil){resetUntil=0;paintReset();}petHandling.update(dt);
   const before=game.phase;if(!toolsOnCounter.busy&&!mimicGame.busy&&!echoGame.busy)game.tick(dt);if(before==='shift'&&game.phase==='summary'){save();sync(true);}
@@ -671,8 +740,8 @@ renderer.setAnimationLoop(ms=>{
   {const lit=toolsOnCounter.lit,level=lit.on&&room.visible?1:0;uvLight.power.value+=(level-uvLight.power.value)*Math.min(1,dt*10);uvLight.time.value+=dt;violet.intensity=uvLight.power.value*2.6;uvLight.wide.value=game.save.lens?1:0;violet.angle=game.save.lens?.60:.42;if(lit.on){uvLight.lantern.value.copy(lit.position);uvLight.aim.value.copy(lit.direction);violet.position.copy(lit.position);violet.target.position.copy(lit.position).add(lit.direction);violet.target.updateMatrixWorld();}}
   if(game.phase==='shift'&&!game.paused&&game.time<=30&&!rung){rung=true;ambience.bell();}if(game.phase!=='shift'||game.time>31)rung=false;
   hear(dt);ambience.update(dt,{late:game.phase==='shift'&&game.time<=30,paused:game.paused||document.hidden,hasPet:game.petAwakened&&game.pet.awakeningSeen});if(room.visible&&!document.hidden&&!game.paused)weather.update(dt);
-  animateDelivery();
-  if(backRoom.root.visible){backRoom.update(elapsed);custodianBook.show(game.save.book,parcelBuilder);custodianBook.update(dt);hourglass.update(elapsed,game.endlessOpen);gloveLine.update(dt,elapsed,game.save,performance.now()<gloveArmedUntil?gloveArmed:'');}
+  animateDelivery();updateWatch(Math.min(dt,.1));speech.update(dt,camera.getWorldPosition(eyeAt));if(!game.paused)visitor.update(Math.min(dt,.1));
+  if(backRoom.root.visible){backRoom.update(elapsed);custodianBook.show(game.save.book,parcelBuilder);custodianBook.update(dt);hourglass.update(elapsed,game.endlessOpen);gloveLine.update(dt,elapsed,game.save,performance.now()<gloveArmedUntil?gloveArmed:'');letters.update(elapsed,game.save);paintDaily();postcard.visible=game.save.ending==='sent';mara.root.visible=game.save.ending==='home';if(mara.root.visible)mara.animate(elapsed,{wave:Math.max(0,1-backRoomAge/3.5)});backRoomAge+=dt;}else backRoomAge=0;
   if(sanctuaryMode){outdoorSanctuary.update(elapsed);petCorner.update(Math.min(dt,.05));petRewards.update(Math.min(dt,.05));petSocial.update(Math.min(dt,.05));}
   if(sanctuaryMode){
     const step=Math.min(dt,.05);
@@ -686,10 +755,10 @@ renderer.setAnimationLoop(ms=>{
   moveHands(Math.min(dt,.05));teach(Math.min(dt,.05));
   const toolHover=renderer.xr.isPresenting?[]:[mouseTool];if(lessonTool)toolHover.push(lessonTool);
   if(renderer.xr.isPresenting){for(const c of controllers){
-    if(c.userData.source){powderGame.moveGrip(c,c.userData.grip);c.userData.grip.getWorldPosition(pos);if(sanctuaryMode&&!petHandling.busy)petCorner.touch(pos,c);pos.copy(c.userData.tip);const target=backRoom.root.visible?(backRoom.touch(pos)||custodianBook.touch(pos)||hourglass.touch(pos)||gloveLine.touch(pos)):sanctuaryMode?outdoorSanctuary.touch(pos):room.visible?(echoGame.touch(pos)||(game.paused?null:lineup.touch(pos))||toolsOnCounter.touch(pos)):null;const close=!!target||room.visible&&pressDistance(pos)<.12;if(target)toolHover.push(target);if(target&&target!==c.userData.lastTouch){if(target.userData.toolKey){if(!toolsOnCounter.holding(c))buzz(.08,20,c);}else{invoke(target.userData.run);pulse(c);}}c.userData.lastTouch=target;}
+    if(c.userData.source){powderGame.moveGrip(c,c.userData.grip);c.userData.grip.getWorldPosition(pos);if(sanctuaryMode&&!petHandling.busy)petCorner.touch(pos,c);pos.copy(c.userData.tip);const target=settingsBoard.open?settingsBoard.touch(pos):backRoom.root.visible?letters.open?letters.touch(pos):(letters.touch(pos)||backRoom.touch(pos)||custodianBook.touch(pos)||hourglass.touch(pos)||gloveLine.touch(pos)):sanctuaryMode?outdoorSanctuary.touch(pos):room.visible?(echoGame.touch(pos)||(game.paused?null:lineup.touch(pos))||toolsOnCounter.touch(pos)):null;const close=!!target||room.visible&&pressDistance(pos)<.12;if(target)toolHover.push(target);if(target&&target!==c.userData.lastTouch){if(target.userData.toolKey){if(!toolsOnCounter.holding(c))buzz(.08,20,c);}else{invoke(target.userData.run);pulse(c);}}c.userData.lastTouch=target;}
     controllerRay(c);if(sanctuaryMode){petRewards.move(c,ray);petCorner.move(c,ray);}if(!game.paused)wardGame.move(c,ray);const hit=ray.intersectObjects(worldTargets)[0];if(hit)toolHover.push(hit.object);c.userData.line.visible=heldBy!==c&&!palms.has(c)&&!heavy.holding(c)&&!toolsOnCounter.holding(c);{const beam=c.userData.line.material;beam.opacity+=((close?0:hit?.9:.38)-beam.opacity)*Math.min(1,dt*12);}c.userData.line.scale.z=hit?hit.distance:2.5;c.userData.line.material.color.set(hit?'#a8e6ad':'#dfc88b');}}
   if(!game.paused){needlePhase+=Math.min(dt,.05)*(game.puzzle?.type==='monster'?game.latch:latchZone(0,game.save.shift)).speed;echoGame.update(Math.min(dt,.05));mimicGame.update(Math.min(dt,.05),timing());powderGame.update(Math.min(dt,.05));wardGame.update(Math.min(dt,.05));}
-  actionBoard.scale.lerp(new THREE.Vector3(1,1,1),1-Math.exp(-dt*12));toolsOnCounter.setHover(toolHover);toolsOnCounter.update(Math.min(dt,.05));
+  actionBoard.scale.lerp(new THREE.Vector3(1,1,1),1-Math.exp(-dt*12));settingsBoard.hovering(toolHover);toolsOnCounter.setHover(toolHover);speedReadout.update(dt,settings.speed,renderer.info.render);titleSign.visible=game.phase==='lobby'&&!settingsBoard.open;ambience.setTheme(game.phase==='lobby'||letters.open);toolsOnCounter.update(Math.min(dt,.05));
   renderer.render(scene,camera);
 });
 window.addEventListener('error',e=>{if(e.message){$('error').hidden=false;$('error').textContent='Something went wrong: '+e.message;}});

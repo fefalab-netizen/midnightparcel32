@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {celRamp} from './cel.js';
+import {celRamp} from './cel.js?v=0.37.0';
 
 // Combines scenery that never moves into a few meshes. Same look, far fewer draws on a headset.
 const materials=new Map();

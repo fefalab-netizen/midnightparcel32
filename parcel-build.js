@@ -1,8 +1,8 @@
 import * as T from './vendor/three.module.js';
-import {celRamp,inkEdges} from './cel.js';
-import {SHAPES,STYLES,faces,onFace,layout} from './parcel-layout.js';
-import {paintAtlas,paintMaterial,paintSecretAtlas} from './parcel-paint.js';
-import {secretInk} from './uv-lantern.js';
+import {celRamp,inkEdges} from './cel.js?v=0.37.0';
+import {SHAPES,STYLES,faces,onFace,layout} from './parcel-layout.js?v=0.37.0';
+import {paintAtlas,paintMaterial,paintSecretAtlas} from './parcel-paint.js?v=0.37.0';
+import {secretInk} from './uv-lantern.js?v=0.37.0';
 
 // Turns a layout into meshes. A whole parcel is at most six draws:
 // body, ink outline, worn edges, wrapping, wrapping outline, and one sheet of printed marks.

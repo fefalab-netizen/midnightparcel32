@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.js';
-import {createGlove,POSES,GLOVES,gloveOwned} from './gloves.js';
-import {celMaterial,inkEdges} from './cel.js';
-import {mergeStatic} from './static-merge.js';
+import {createGlove,POSES,GLOVES,gloveOwned} from './gloves.js?v=0.37.0';
+import {celMaterial,inkEdges} from './cel.js?v=0.37.0';
+import {mergeStatic} from './static-merge.js?v=0.37.0';
 
 // The custodian's note: it waits on the desk, comes with your hand, then hangs beside the parcel.
 export function createNote({onRead}){

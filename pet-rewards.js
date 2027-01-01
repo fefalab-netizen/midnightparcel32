@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {celMaterial} from './cel.js';
-import {OTTY_REWARDS} from './pet-progress.js';
+import {celMaterial} from './cel.js?v=0.37.0';
+import {OTTY_REWARDS} from './pet-progress.js?v=0.37.0';
 export function createPetRewards({getPet,getRecord,getLevel,canUse,onCare,onMessage,onSave,onSound,onFeedback,onArtwork}){
  const root=new T.Group(),tools=[],point=new T.Vector3(),head=new T.Vector3(),plane=new T.Plane(new T.Vector3(0,1,0),-.65);let held=null,timer=0,burst=0,seenId='',lastLevel=0,strokeDistance=0,previousInk=null;
  function mesh(g,color,x,y,z,parent=root){const m=new T.Mesh(g,celMaterial(color));m.position.set(x,y,z);parent.add(m);return m;}

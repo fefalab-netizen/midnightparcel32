@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {POWDERS,powderColor} from './powder-rules.js?v=0.13.3';
-import {celMaterial,inkEdges} from './cel.js';
+import {POWDERS,powderColor} from './powder-rules.js?v=0.37.0';
+import {celMaterial,inkEdges} from './cel.js?v=0.37.0';
 export function createPowderGame({parcel,onPour,onPouring}){
  const root=new THREE.Group();root.visible=false;let puzzle=null,held=null,motion=null;
  const bags=[],targets=[],point=new THREE.Vector3(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0);
